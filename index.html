@@ -425,7 +425,7 @@ Diplomasi, eleştirel düşünme ve gençliğin enerjisini aynı çatı altında
 </section>
 
 <!-- 3. HAKKINDA & DEĞERLER -->
-<section id="hakkinda" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="hakkinda" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-14">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Hakkında</span>
@@ -469,7 +469,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </section>
 
 <!-- 4. KOMİTELER -->
-<section id="komiteler" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="komiteler" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-14">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Komiteler</span>
@@ -567,7 +567,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </section>
 
 <!-- 5. PROGRAM -->
-<section id="program" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="program" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-14">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Program</span>
@@ -642,7 +642,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </section>
 
 <!-- 6. KURALLAR & İZİNLER -->
-<section id="kurallar" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="kurallar" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-14">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Kurallar & İzinler</span>
@@ -682,7 +682,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </section>
 
 <!-- 7. YÖNETİM & İLETİŞİM -->
-<section id="iletisim" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="iletisim" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-14">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">İletişim</span>
@@ -717,7 +717,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </section>
 
 <!-- 8. BAŞVURU -->
-<section id="basvuru" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="basvuru" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-3xl mx-auto">
 <div class="text-center mb-12">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Başvuru</span>
@@ -919,6 +919,30 @@ window.addEventListener('scroll', () => {
 siteHeader.classList.toggle('shadow-[0_8px_30px_rgba(0,0,0,0.35)]', window.scrollY > 10);
 });
 }
+
+// ---- Tek Bölüm Görünümü (sekmeli geçiş) ----
+const SECTION_IDS = ['anasayfa', 'hakkinda', 'komiteler', 'program', 'kurallar', 'iletisim', 'basvuru'];
+
+function showSection(id) {
+if (!SECTION_IDS.includes(id)) id = 'anasayfa';
+document.querySelectorAll('section[id]').forEach(section => {
+section.classList.toggle('hidden', section.id !== id);
+});
+const menu = document.getElementById('mobile-menu');
+if (menu) menu.classList.add('hidden');
+window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+document.addEventListener('click', e => {
+const link = e.target.closest('a[href^="#"]');
+if (!link) return;
+const id = link.getAttribute('href').slice(1);
+if (!SECTION_IDS.includes(id)) return;
+e.preventDefault();
+showSection(id);
+});
+
+showSection('anasayfa');
 
 // ---- Chatbot ----
 function toggleChatbot(open) {
