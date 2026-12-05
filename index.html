@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAALGÇ | Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+serif: ['Cormorant Garamond', 'serif'],
+},
+colors: {
+wine: {
+950: '#1a0714',
+900: '#240a1d',
+850: '#2b0918',
+800: '#3d0c22',
+700: '#4a0e2e',
+600: '#591130',
+},
+plum: {
+900: '#2b0f26',
+800: '#3b1332',
+700: '#4d193d',
+},
+dustyrose: {
+700: '#702945',
+600: '#8a3b58',
+400: '#b86b88',
+},
+silver: {
+100: '#f3eff2',
+200: '#e2d9df',
+300: '#d8dce3',
+400: '#9aa1ad',
+500: '#7a8290',
+}
+},
+animation: {
+'aurora-slow': 'auroraFloat 18s ease-in-out infinite alternate',
+'aurora-reverse': 'auroraFloatReverse 22s ease-in-out infinite alternate',
+'pulse-soft': 'pulseSoft 6s ease-in-out infinite',
+},
+keyframes: {
+auroraFloat: {
+'0%': { transform: 'translate(0%, 0%) scale(1) rotate(0deg)' },
+'50%': { transform: 'translate(4%, -3%) scale(1.08) rotate(3deg)' },
+'100%': { transform: 'translate(-3%, 4%) scale(0.96) rotate(-2deg)' },
+},
+auroraFloatReverse: {
+'0%': { transform: 'translate(0%, 0%) scale(1.05) rotate(0deg)' },
+'50%': { transform: 'translate(-5%, 3%) scale(0.95) rotate(-4deg)' },
+'100%': { transform: 'translate(3%, -4%) scale(1.06) rotate(2deg)' },
+},
+pulseSoft: {
+'0%, 100%': { opacity: '0.55' },
+'50%': { opacity: '0.85' },
+}
+}
+}
+}
+}
+</script>
+<style>
+/* Derin Saten & Bulanık Işıklı Arka Plan Atmosferi */
+body {
+background-color: #1a0714;
+color: #e2d9df;
+overflow-x: hidden;
+}
+
+.satin-backdrop {
+position: fixed;
+inset: 0;
+z-index: -2;
+background:
+radial-gradient(circle at 15% 18%, rgba(138, 59, 88, 0.38) 0%, transparent 48%),
+radial-gradient(circle at 82% 22%, rgba(89, 17, 48, 0.55) 0%, transparent 52%),
+radial-gradient(circle at 52% 55%, rgba(77, 25, 61, 0.50) 0%, transparent 58%),
+radial-gradient(circle at 20% 85%, rgba(61, 12, 34, 0.65) 0%, transparent 50%),
+radial-gradient(circle at 88% 82%, rgba(112, 41, 69, 0.42) 0%, transparent 48%),
+linear-gradient(145deg, #1a0714 0%, #2b0918 35%, #3b1332 68%, #240a1d 100%);
+}
+
+.aurora-orb-1 {
+position: fixed;
+top: -12%;
+left: -8%;
+width: 65vw;
+height: 65vw;
+border-radius: 9999px;
+background: radial-gradient(circle, rgba(138, 59, 88, 0.34) 0%, rgba(74, 14, 46, 0.16) 45%, transparent 72%);
+filter: blur(85px);
+z-index: -1;
+pointer-events: none;
+}
+
+.aurora-orb-2 {
+position: fixed;
+bottom: -15%;
+right: -10%;
+width: 70vw;
+height: 70vw;
+border-radius: 9999px;
+background: radial-gradient(circle, rgba(89, 17, 48, 0.44) 0%, rgba(59, 19, 50, 0.22) 50%, transparent 75%);
+filter: blur(95px);
+z-index: -1;
+pointer-events: none;
+}
+
+.aurora-orb-3 {
+position: fixed;
+top: 32%;
+left: 38%;
+width: 55vw;
+height: 45vw;
+border-radius: 9999px;
+background: radial-gradient(ellipse, rgba(112, 41, 69, 0.28) 0%, rgba(43, 9, 24, 0.1) 55%, transparent 75%);
+filter: blur(100px);
+z-index: -1;
+pointer-events: none;
+}
+
+/* Gümüş Metalik Tipografi ve Çizgiler */
+.silver-text {
+background: linear-gradient(135deg, #ffffff 0%, #e4e7ed 35%, #b8c0cc 68%, #f3eff2 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.silver-border-subtle {
+border: 1px solid rgba(216, 220, 227, 0.18);
+}
+
+.silver-border-glow {
+border: 1px solid rgba(216, 220, 227, 0.28);
+box-shadow: 0 8px 32px rgba(14, 3, 10, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Koyu Mürdüm / Bordo Glassmorphism Kartlar */
+.glass-card {
+background: linear-gradient(155deg, rgba(59, 19, 50, 0.46) 0%, rgba(36, 10, 29, 0.62) 100%);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 1px solid rgba(216, 220, 227, 0.16);
+box-shadow: 0 12px 36px rgba(15, 4, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+background: linear-gradient(155deg, rgba(77, 25, 61, 0.56) 0%, rgba(43, 9, 24, 0.72) 100%);
+border-color: rgba(216, 220, 227, 0.34);
+transform: translateY(-3px);
+box-shadow: 0 18px 44px rgba(15, 4, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-nav {
+background: rgba(26, 7, 20, 0.74);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(216, 220, 227, 0.14);
+}
+
+.silver-btn {
+background: linear-gradient(135deg, #f3eff2 0%, #d8dce3 50%, #b4bcc8 100%);
+color: #240a1d;
+font-weight: 600;
+box-shadow: 0 4px 20px rgba(216, 220, 227, 0.22), inset 0 1px 0 #ffffff;
+transition: all 0.3s ease;
+}
+
+.silver-btn:hover {
+background: linear-gradient(135deg, #ffffff 0%, #e5e8ee 50%, #c6cdd8 100%);
+box-shadow: 0 6px 26px rgba(243, 239, 242, 0.35);
+transform: translateY(-1px);
+}
+
+.wine-btn {
+background: linear-gradient(135deg, rgba(112, 41, 69, 0.55) 0%, rgba(59, 19, 50, 0.75) 100%);
+border: 1px solid rgba(216, 220, 227, 0.28);
+color: #f3eff2;
+backdrop-filter: blur(12px);
+transition: all 0.3s ease;
+}
+
+.wine-btn:hover {
+background: linear-gradient(135deg, rgba(138, 59, 88, 0.7) 0%, rgba(74, 14, 46, 0.85) 100%);
+border-color: rgba(243, 239, 242, 0.5);
+}
+
+/* Form Elemanları */
+.wine-input {
+background: rgba(26, 7, 20, 0.65);
+border: 1px solid rgba(216, 220, 227, 0.2);
+color: #f3eff2;
+transition: all 0.25s ease;
+}
+
+.wine-input:focus {
+outline: none;
+border-color: #d8dce3;
+background: rgba(43, 9, 24, 0.78);
+box-shadow: 0 0 0 3px rgba(216, 220, 227, 0.12);
+}
+
+.wine-input::placeholder {
+color: rgba(226, 217, 223, 0.45);
+}
+
+/* Özel Scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+::-webkit-scrollbar-track {
+background: #1a0714;
+}
+::-webkit-scrollbar-thumb {
+background: #4d193d;
+border-radius: 9999px;
+border: 1px solid rgba(216, 220, 227, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+background: #702945;
+}
+
+/* Yazdırma Stili (Veli İzin Belgesi Modalı için) */
+@media print {
+body * {
+visibility: hidden;
+}
+#printable-permit, #printable-permit * {
+visibility: visible;
+color: #000 !important;
+background: #fff !important;
+}
+#printable-permit {
+position: fixed;
+left: 0;
+top: 0;
+width: 100%;
+padding: 2rem;
+}
+}
+</style>
+</head>
+<body class="antialiased selection:bg-dustyrose-600 selection:text-white">
+
+<!-- Yumuşak Bulanık Işıklı Gradient Arka Plan Katmanları -->
+<div class="satin-backdrop"></div>
+<div class="aurora-orb-1 animate-aurora-slow"></div>
+<div class="aurora-orb-2 animate-aurora-reverse"></div>
+<div class="aurora-orb-3 animate-pulse-soft"></div>
+
+<!-- Ortak SVG Gümüş Metalik Gradient Tanımı -->
+<svg width="0" height="0" class="hidden" aria-hidden="true">
+<defs>
+<linearGradient id="silverMetallicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#ffffff" />
+<stop offset="32%" stop-color="#d8dce3" />
+<stop offset="65%" stop-color="#9aa1ad" />
+<stop offset="100%" stop-color="#f3eff2" />
+</linearGradient>
+<linearGradient id="silverRingGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#8b929e" />
+<stop offset="50%" stop-color="#ffffff" />
+<stop offset="100%" stop-color="#b5bcc7" />
+</linearGradient>
+</defs>
+</svg>
+
+<!-- 1. ÜST NAVİGASYON MENÜSÜ -->
+<header class="glass-nav sticky top-0 z-40 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- TAALGÇ Gümüş Metalik Logo & İsim -->
+<a href="#anasayfa" class="flex items-center gap-3.5 group">
+<div class="relative w-12 h-12 flex items-center justify-center rounded-xl bg-wine-900/80 border border-silver-300/25 shadow-lg group-hover:border-silver-200/50 transition-all">
+<!-- Orijinal Akademik Gümüş TAALGÇ Amblemi -->
+<svg viewBox="0 0 100 100" class="w-9 h-9 drop-shadow-[0_2px_6px_rgba(255,255,255,0.2)]">
+<!-- Dış Zarif Çerçeve -->
+<circle cx="50" cy="50" r="45" fill="none" stroke="url(#silverRingGrad)" stroke-width="2.2" />
+<circle cx="50" cy="50" r="39" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="0.9" stroke-dasharray="3 2" />
+<!-- Akademik Defne Dalları (Sol ve Sağ) -->
+<path d="M27 72 C18 60, 17 42, 26 28 M24 64 L18 61 M22 54 L16 50 M22 44 L17 39 M24 35 L20 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
+<path d="M73 72 C82 60, 83 42, 74 28 M76 64 L82 61 M78 54 L84 50 M78 44 L83 39 M76 35 L80 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
+<!-- Merkez Bilgelik Meşalesi & Yıldız -->
+<path d="M50 16 L52.2 21.5 L58 22 L53.5 25.8 L54.8 31.5 L50 28.4 L45.2 31.5 L46.5 25.8 L42 22 L47.8 21.5 Z" fill="url(#silverMetallicGrad)" />
+<path d="M46 36 L54 36 L52 62 L48 62 Z" fill="url(#silverMetallicGrad)" />
+<path d="M41 37 Q50 42 59 37" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2.2" stroke-linecap="round" />
+<!-- Alt Kurdele & TAALGÇ Monogram -->
+<rect x="24" y="65" width="52" height="15" rx="4" fill="#240a1d" stroke="url(#silverMetallicGrad)" stroke-width="1.5" />
+<text x="50" y="75.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="url(#silverMetallicGrad)">TAALGÇ</text>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-serif text-xl sm:text-2xl font-bold tracking-wider silver-text leading-none">TAALGÇ</span>
+<span class="text-[10px] sm:text-xs text-silver-200/80 tracking-widest uppercase mt-1">I. Gençlik Çalıştayı</span>
+</div>
+</a>
+
+<!-- Masaüstü Menü Linkleri -->
+<nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-silver-200">
+<a href="#anasayfa" class="hover:text-white transition-colors">Ana Sayfa</a>
+<a href="#hakkinda" class="hover:text-white transition-colors">Hakkında & Değerler</a>
+<a href="#komiteler" class="hover:text-white transition-colors">Komiteler</a>
+<a href="#program" class="hover:text-white transition-colors">Program</a>
+<a href="#kurallar" class="hover:text-white transition-colors">Kurallar & İzinler</a>
+<a href="#iletisim" class="hover:text-white transition-colors">İletişim</a>
+</nav>
+
+<!-- Sağ Aksiyon Butonları -->
+<div class="hidden sm:flex items-center gap-3">
+<button onclick="toggleChatbot(true)" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+<span>Şartname Asistanı</span>
+</button>
+<a href="#basvuru" class="silver-btn px-5 py-2.5 rounded-xl text-sm tracking-wide">
+Başvuru Yap
+</a>
+</div>
+
+<!-- Mobil Menü Butonu -->
+<button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-wine-800/60 border border-silver-300/20 text-silver-100" aria-label="Menüyü Aç">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
+</div>
+</div>
+
+<!-- Mobil Açılır Menü -->
+<div id="mobile-menu" class="hidden lg:hidden border-t border-silver-300/15 bg-wine-950/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
+<a href="#anasayfa" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Ana Sayfa</a>
+<a href="#hakkinda" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Hakkında & Değerler</a>
+<a href="#komiteler" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Komiteler (6 Komite)</a>
+<a href="#program" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Program (23-25 Ocak 2027)</a>
+<a href="#kurallar" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Kurallar & İzinler</a>
+<a href="#iletisim" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Yönetim & İletişim</a>
+<div class="pt-3 flex flex-col gap-2.5">
+<button onclick="toggleChatbot(true); document.getElementById('mobile-menu').classList.add('hidden')" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">
+Şartname & Kural Chatbotu
+</button>
+<a href="#basvuru" class="silver-btn w-full py-3 rounded-xl text-center text-sm">
+Hemen Başvuru Yap
+</a>
+</div>
+</div>
+</header>
+
+<!-- 2. HERO ALANI -->
+<section id="anasayfa" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto text-center">
+<!-- Tarih & Konum Rozeti -->
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-plum-800/60 border border-silver-300/25 backdrop-blur-md mb-8 shadow-lg">
+<span class="w-2 h-2 rounded-full bg-silver-100"></span>
+<span class="text-xs sm:text-sm font-medium tracking-[0.2em] text-silver-100 uppercase">
+23 - 24 - 25 Ocak 2027 &bull; Torbalı / İzmir
+</span>
+</div>
+
+<!-- Büyük Gümüş Metalik Amblem -->
+<div class="flex justify-center mb-7">
+<div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-wine-800/70 via-plum-900/80 to-wine-950/90 border border-silver-300/30 flex items-center justify-center shadow-[0_15px_45px_rgba(15,3,10,0.65)]">
+<svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-22 sm:h-22 drop-shadow-[0_4px_12px_rgba(255,255,255,0.22)]">
+<circle cx="50" cy="50" r="45" fill="none" stroke="url(#silverRingGrad)" stroke-width="2" />
+<circle cx="50" cy="50" r="39" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="0.9" stroke-dasharray="3 2" />
+<path d="M27 72 C18 60, 17 42, 26 28 M24 64 L18 61 M22 54 L16 50 M22 44 L17 39 M24 35 L20 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
+<path d="M73 72 C82 60, 83 42, 74 28 M76 64 L82 61 M78 54 L84 50 M78 44 L83 39 M76 35 L80 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
+<path d="M50 15 L52.4 21 L58.8 21.5 L53.9 25.6 L55.3 31.8 L50 28.5 L44.7 31.8 L46.1 25.6 L41.2 21.5 L47.6 21 Z" fill="url(#silverMetallicGrad)" />
+<path d="M46 36 L54 36 L52 62 L48 62 Z" fill="url(#silverMetallicGrad)" />
+<path d="M41 37 Q50 42 59 37" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2.2" stroke-linecap="round" />
+<rect x="23" y="65" width="54" height="15" rx="4" fill="#1a0714" stroke="url(#silverMetallicGrad)" stroke-width="1.5" />
+<text x="50" y="75.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="url(#silverMetallicGrad)">TAALGÇ</text>
+</svg>
+</div>
+</div>
+
+<!-- Ana Başlık -->
+<h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight silver-text leading-[1.12] mb-5">
+Torbalı Atatürk Anadolu Lisesi<br>
+<span class="italic">I. Gençlik Çalıştayı</span>
+</h1>
+
+<!-- Alt Açıklama & CTA -->
+<p class="mx-auto max-w-2xl text-base sm:text-lg font-light leading-relaxed text-silver-200/85 mb-9">
+Diplomasi, eleştirel düşünme ve gençliğin enerjisini aynı çatı altında buluşturan üç günlük bir çalıştay. Altı komitede dünya gündemini tartış, çözüm önerileri üret ve unutulmaz bir deneyim yaşa.
+</p>
+
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-16">
+<a href="#basvuru" class="silver-btn px-8 py-3.5 rounded-xl text-sm tracking-wide w-full sm:w-auto text-center">Başvuru Yap</a>
+<a href="#komiteler" class="wine-btn px-8 py-3.5 rounded-xl text-sm font-medium w-full sm:w-auto text-center">Komiteleri Keşfet</a>
+</div>
+
+<!-- İstatistik Kartları -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
+<div class="glass-card rounded-2xl px-4 py-6 text-center">
+<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">6</div>
+<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Komite</div>
+</div>
+<div class="glass-card rounded-2xl px-4 py-6 text-center">
+<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">3</div>
+<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Gün</div>
+</div>
+<div class="glass-card rounded-2xl px-4 py-6 text-center">
+<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">200+</div>
+<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Delege</div>
+</div>
+<div class="glass-card rounded-2xl px-4 py-6 text-center">
+<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">1</div>
+<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Ortak Gelecek</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. HAKKINDA & DEĞERLER -->
+<section id="hakkinda" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-14">
+<span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Hakkında</span>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Değerlerimizle Şekillenen Bir Deneyim</h2>
+<p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">
+Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel meselelere duyarlı, çözüm odaklı ve özgüvenli bireyler olarak yetişmesini amaçlar.
+</p>
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="glass-card rounded-2xl p-6">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Vizyon</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed">Gençlerin düşünen, sorgulayan ve üreten bireyler olarak topluma yön verdiği bir gelecek hayali.</p>
+</div>
+<div class="glass-card rounded-2xl p-6">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Misyon</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed">Diplomasi, müzakere ve takım çalışması becerilerini gerçek bir çalıştay deneyimiyle kazandırmak.</p>
+</div>
+<div class="glass-card rounded-2xl p-6">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.35-7-10a7 7 0 1114 0c0 5.65-7 10-7 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 11a2 2 0 100-4 2 2 0 000 4z"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Değerler</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed">Saygı, dürüstlük, çoğulculuk ve akademik merak; tüm oturumlarımızın temel ilkeleridir.</p>
+</div>
+<div class="glass-card rounded-2xl p-6">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Hedef</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed">Her katılımcının çalıştay sonunda somut bir çözüm önerisi ve kalıcı bir network kazanması.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. KOMİTELER -->
+<section id="komiteler" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-14">
+<span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Komiteler</span>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Altı Komite, Tek Amaç</h2>
+<p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">İlgi alanına göre bir komite seç, uzmanlaş ve üç gün boyunca dünya gündemine yön veren tartışmaların parçası ol.</p>
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Komite 1 -->
+<article class="glass-card rounded-2xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">DISEC</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Genel Kurul</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">Silahsızlanma ve Uluslararası Güvenlik. Kitle imha silahları, silah ticareti ve küresel güvenlik mimarisi masada.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<span>Genel Kurul</span><span>~40 Delege</span>
+</div>
+</article>
+<!-- Komite 2 -->
+<article class="glass-card rounded-2xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0L7 7zm10 0l-3 7a3 3 0 006 0l-3-7z"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">UNHRC</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">İnsan Hakları Konseyi</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">Temel haklar, ifade özgürlüğü ve kırılgan grupların korunması. İnsan onurunu merkeze alan çözümler.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<span>İnsan Hakları</span><span>~35 Delege</span>
+</div>
+</article>
+<!-- Komite 3 -->
+<article class="glass-card rounded-2xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">UNSC</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Güvenlik Konseyi</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">Uluslararası barış ve güvenlik. Bölgesel çatışmalar, barışı koruma ve kriz yönetimi senaryoları.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<span>Güvenlik</span><span>~15 Delege</span>
+</div>
+</article>
+<!-- Komite 4 -->
+<article class="glass-card rounded-2xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-6 4 4 5-7 4 5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">ECOSOC</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Ekonomik ve Sosyal Konsey</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">Sürdürülebilir kalkınma, yoksullukla mücadele ve eşitsizlik. Ekonomik adaletin küresel boyutları.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<span>Kalkınma</span><span>~35 Delege</span>
+</div>
+</article>
+<!-- Komite 5 -->
+<article class="glass-card rounded-2xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-5-3-7-7-7-11a7 7 0 0114 0c0 4-2 8-7 11z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">UNEP</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Çevre Programı</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">İklim krizi, yenilenebilir enerji ve yeşil dönüşüm. Gezegenin geleceği için somut politikalar.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<span>Çevre</span><span>~35 Delege</span>
+</div>
+</article>
+<!-- Komite 6 -->
+<article class="glass-card rounded-2xl p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5A4.5 4.5 0 003.5 10v9l4.5-2 4 2 4-2 4.5 2v-9a4.5 4.5 0 00-8.5-1.5z"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">UNESCO</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Bilim, Eğitim ve Kültür</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">Eğitimde fırsat eşitliği, kültürel mirasın korunması ve bilimsel iş birliği.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<span>Eğitim & Kültür</span><span>~35 Delege</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 5. PROGRAM -->
+<section id="program" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-14">
+<span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Program</span>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">23 - 25 Ocak 2027</h2>
+<p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">Üç gün süren yoğun ve keyifli bir program. Oturumlar, atölyeler ve sosyal etkinliklerle dolu bir deneyim.</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-4">
+<!-- Gün 1 -->
+<div class="glass-card rounded-2xl p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-12 h-12 rounded-xl bg-wine-900/70 border border-silver-300/20 flex flex-col items-center justify-center leading-none">
+<span class="font-serif text-lg font-bold text-silver-100">23</span>
+<span class="text-[9px] uppercase tracking-wider text-dustyrose-400 mt-0.5">Oca</span>
+</div>
+<div>
+<h3 class="font-serif text-lg font-bold text-silver-100">Açılış Günü</h3>
+<p class="text-xs text-silver-400">Cumartesi</p>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-silver-300/80">
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">09:00</span><span>Kayıt ve Karşılama</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">10:00</span><span>Açılış Töreni</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">11:30</span><span>Komite Tanıtımı ve Rol Dağılımı</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">13:00</span><span>Öğle Arası</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">14:00</span><span>I. Oturum</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">17:00</span><span>Kapanış ve Sosyal Etkinlik</span></li>
+</ul>
+</div>
+<!-- Gün 2 -->
+<div class="glass-card rounded-2xl p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-12 h-12 rounded-xl bg-wine-900/70 border border-silver-300/20 flex flex-col items-center justify-center leading-none">
+<span class="font-serif text-lg font-bold text-silver-100">24</span>
+<span class="text-[9px] uppercase tracking-wider text-dustyrose-400 mt-0.5">Oca</span>
+</div>
+<div>
+<h3 class="font-serif text-lg font-bold text-silver-100">Oturumlar Günü</h3>
+<p class="text-xs text-silver-400">Pazar</p>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-silver-300/80">
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">09:30</span><span>II. Oturum</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">12:30</span><span>Öğle Arası</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">13:30</span><span>III. Oturum</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">16:00</span><span>Kriz Oturumu / Atölye</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">18:00</span><span>Gün Kapanışı</span></li>
+</ul>
+</div>
+<!-- Gün 3 -->
+<div class="glass-card rounded-2xl p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-12 h-12 rounded-xl bg-wine-900/70 border border-silver-300/20 flex flex-col items-center justify-center leading-none">
+<span class="font-serif text-lg font-bold text-silver-100">25</span>
+<span class="text-[9px] uppercase tracking-wider text-dustyrose-400 mt-0.5">Oca</span>
+</div>
+<div>
+<h3 class="font-serif text-lg font-bold text-silver-100">Final ve Kapanış</h3>
+<p class="text-xs text-silver-400">Pazartesi</p>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-silver-300/80">
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">09:30</span><span>IV. Oturum (Nihai Çözümler)</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">12:00</span><span>Taslak Oylaması</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">13:00</span><span>Öğle Arası</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">14:00</span><span>Ödül ve Sertifika Töreni</span></li>
+<li class="flex gap-3"><span class="text-dustyrose-400 font-medium tabular-nums w-12 shrink-0">16:00</span><span>Kapanış ve Fotoğraf Çekimi</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. KURALLAR & İZİNLER -->
+<section id="kurallar" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-14">
+<span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Kurallar & İzinler</span>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Katılım Kuralları</h2>
+<p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">Çalıştayın verimli ve güvenli geçmesi için tüm katılımcıların uyması gereken temel kurallar.</p>
+</div>
+
+<div class="grid lg:grid-cols-5 gap-4">
+<div class="lg:col-span-3 glass-card rounded-2xl p-6 sm:p-8">
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-5">Temel Kurallar</h3>
+<ul class="space-y-3.5 text-sm text-silver-300/85">
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Akademik dürüstlük esastır; intihal ve kopya kesinlikle kabul edilmez.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Karşılıklı saygı zorunludur; hakaret, ayrımcılık ve zorbalık yasaktır.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Tüm oturumlara zamanında katılım beklenir.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Resmi dil Türkçedir; belirtilen komitelerde oturum dili İngilizce olabilir.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Oturum sırasında telefonlar sessize alınmalıdır.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Etkinlik kimlik kartı her zaman görünür şekilde taşınmalıdır.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Veli izin belgesi olmadan katılım gerçekleştirilemez.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Okul yönetimi ve organizasyon komitesinin talimatlarına uyulmalıdır.</span></li>
+</ul>
+</div>
+
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="glass-card rounded-2xl p-6">
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Veli İzin Belgesi</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Belgeyi görüntüle, yazdır veya PDF olarak kaydet. Islak imzalı nüsha kayıt sırasında teslim edilmelidir.</p>
+<button onclick="openPermit()" class="silver-btn w-full py-3 rounded-xl text-sm">İzin Belgesini Aç</button>
+</div>
+<div class="glass-card rounded-2xl p-6">
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Sorun mu var?</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Şartname, kurallar veya izinlerle ilgili sorularını Şartname Asistanı'na sorabilirsin.</p>
+<button onclick="toggleChatbot(true)" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">Şartname Asistanı</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7. YÖNETİM & İLETİŞİM -->
+<section id="iletisim" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-14">
+<span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">İletişim</span>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Yönetim & İletişim</h2>
+<p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">Soruların ve destek taleplerin için organizasyon komitemize her zaman ulaşabilirsin.</p>
+</div>
+
+<div class="grid sm:grid-cols-3 gap-4">
+<a href="mailto:taalgc@torbaliataturk.k12.tr" class="glass-card rounded-2xl p-6 block">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-1">E-posta</h3>
+<p class="text-sm text-silver-300/80 break-all">taalgc@torbaliataturk.k12.tr</p>
+</a>
+<a href="https://instagram.com/taalgc" target="_blank" rel="noopener" class="glass-card rounded-2xl p-6 block">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-1">Instagram</h3>
+<p class="text-sm text-silver-300/80">@taalgc</p>
+</a>
+<div class="glass-card rounded-2xl p-6">
+<div class="w-11 h-11 rounded-xl bg-wine-900/70 border border-silver-300/20 flex items-center justify-center mb-4">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.35-7-10a7 7 0 1114 0c0 5.65-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100 mb-1">Adres</h3>
+<p class="text-sm text-silver-300/80">Torbalı Atatürk Anadolu Lisesi<br>Torbalı / İzmir</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8. BAŞVURU -->
+<section id="basvuru" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-12">
+<span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Başvuru</span>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Yerini Ayırt</h2>
+<p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">Formu doldurarak başvurunu tamamla. Son başvuru tarihi <span class="text-silver-100 font-medium">10 Ocak 2027</span>'dir.</p>
+</div>
+
+<form onsubmit="handleApplication(event)" novalidate class="glass-card rounded-3xl p-6 sm:p-9 space-y-5">
+<div class="hidden" aria-hidden="true">
+<label for="website">Web sitesi</label>
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
+<div class="grid sm:grid-cols-2 gap-4">
+<div>
+<label for="full_name" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Ad Soyad</label>
+<input type="text" id="full_name" name="full_name" required placeholder="Adın ve soyadın" autocomplete="name" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
+<div>
+<label for="school" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Okul</label>
+<input type="text" id="school" name="school" required placeholder="Okulunun adı" autocomplete="organization" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
+<div>
+<label for="grade" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Sınıf</label>
+<input type="text" id="grade" name="grade" required placeholder="Örn. 11 / B" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
+<div>
+<label for="phone" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Telefon</label>
+<input type="tel" id="phone" name="phone" required placeholder="05xx xxx xx xx" autocomplete="tel" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
+</div>
+<div>
+<label for="email" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">E-posta</label>
+<input type="email" id="email" name="email" required placeholder="ornek@eposta.com" autocomplete="email" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
+<div>
+<label for="committee" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Komite Tercihi</label>
+<select id="committee" name="committee" required class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+<option value="" disabled selected>Bir komite seç</option>
+<option value="disec">Genel Kurul (DISEC)</option>
+<option value="unhrc">İnsan Hakları Konseyi (UNHRC)</option>
+<option value="unsc">Güvenlik Konseyi (UNSC)</option>
+<option value="ecosoc">Ekonomik ve Sosyal Konsey (ECOSOC)</option>
+<option value="unep">Çevre Programı (UNEP)</option>
+<option value="unesco">Bilim, Eğitim ve Kültür (UNESCO)</option>
+</select>
+</div>
+<div>
+<label for="motivation" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Motivasyon (Kısa)</label>
+<textarea id="motivation" name="motivation" rows="4" placeholder="Neden bu çalıştaya katılmak istiyorsun?" class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+</div>
+<label class="flex items-start gap-3 text-sm text-silver-300/80 cursor-pointer">
+<input type="checkbox" id="parent_consent" name="parent_consent" required class="mt-1 w-4 h-4 rounded bg-wine-950 border-silver-300/30 text-dustyrose-600 focus:ring-0">
+<span>Şartname ve katılım kurallarını okudum, kabul ediyorum. Veli izin belgesini teslim edeceğimi onaylıyorum.</span>
+</label>
+<div id="form-error" class="hidden rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200" role="alert"></div>
+<button type="submit" id="submit-btn" class="silver-btn w-full py-3.5 rounded-xl text-sm tracking-wide disabled:opacity-60 disabled:cursor-not-allowed">Başvuruyu Gönder</button>
+</form>
+
+<div id="form-success" class="hidden glass-card rounded-2xl p-6 text-center border-emerald-400/30">
+<div class="w-12 h-12 mx-auto rounded-full bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center mb-3">
+<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+</div>
+<h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Başvurun Alındı!</h3>
+<p class="text-sm text-silver-300/80">Başvurunu değerlendirip e-posta ile sana geri döneceğiz. Teşekkürler!</p>
+</div>
+</div>
+</section>
+
+<!-- 9. ALT BİLGİ -->
+<footer class="relative border-t border-silver-300/12 py-10 px-4 sm:px-6 lg:px-8">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-wine-900/80 border border-silver-300/25 flex items-center justify-center">
+<svg viewBox="0 0 100 100" class="w-7 h-7">
+<circle cx="50" cy="50" r="45" fill="none" stroke="url(#silverRingGrad)" stroke-width="2.4"/>
+<path d="M50 20 L52 26 L58 26.5 L53.5 30.2 L54.8 36 L50 33 L45.2 36 L46.5 30.2 L42 26.5 L48 26 Z" fill="url(#silverMetallicGrad)"/>
+</svg>
+</div>
+<div>
+<div class="font-serif text-lg font-bold silver-text leading-none">TAALGÇ</div>
+<div class="text-[10px] text-silver-400 tracking-wider uppercase mt-1">I. Gençlik Çalıştayı</div>
+</div>
+</div>
+<p class="text-xs text-silver-400/80 text-center">© 2027 Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı. Tüm hakları saklıdır.</p>
+<div class="flex items-center gap-5 text-xs text-silver-300/80">
+<a href="#hakkinda" class="hover:text-white transition-colors">Hakkında</a>
+<a href="#komiteler" class="hover:text-white transition-colors">Komiteler</a>
+<a href="#basvuru" class="hover:text-white transition-colors">Başvuru</a>
+</div>
+</div>
+</footer>
+
+<!-- Floating Chatbot Butonu -->
+<button onclick="toggleChatbot(true)" class="fixed bottom-5 right-5 z-40 sm:hidden w-14 h-14 rounded-full silver-btn flex items-center justify-center shadow-2xl" aria-label="Şartname Asistanı">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
+</button>
+
+<!-- CHATBOT MODAL -->
+<div id="chatbot-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center p-0 sm:p-4">
+<div class="absolute inset-0 bg-black/65 backdrop-blur-sm" onclick="toggleChatbot(false)"></div>
+<div class="relative w-full sm:max-w-md h-[85vh] sm:h-[600px] max-h-[600px] bg-wine-950/95 border-t sm:border border-silver-300/20 sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+<div class="flex items-center justify-between px-5 py-4 border-b border-silver-300/15 bg-wine-900/60">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-wine-800/80 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
+</div>
+<div>
+<div class="font-serif text-base font-bold text-silver-100 leading-none">Şartname Asistanı</div>
+<div class="text-[10px] text-emerald-400 mt-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Çevrimiçi</div>
+</div>
+</div>
+<button onclick="toggleChatbot(false)" class="p-2 rounded-lg text-silver-300 hover:text-white hover:bg-wine-800/60 transition-colors" aria-label="Kapat">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+<div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+<div class="flex justify-start">
+<div class="max-w-[82%] rounded-2xl rounded-bl-sm bg-wine-800/80 border border-silver-300/15 px-4 py-2.5 text-sm text-silver-100">
+Merhaba! Ben TAALGÇ Şartname Asistanı. Tarih, komiteler, başvuru, ücret veya veli izni hakkında soru sorabilirsin.
+</div>
+</div>
+</div>
+<div class="px-4 pb-2 flex flex-wrap gap-2">
+<button onclick="quickAsk('Tarih ne zaman?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Tarih</button>
+<button onclick="quickAsk('Komiteler neler?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Komiteler</button>
+<button onclick="quickAsk('Nasıl başvururum?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Başvuru</button>
+<button onclick="quickAsk('Veli izni gerekiyor mu?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Veli İzni</button>
+</div>
+<div class="p-4 border-t border-silver-300/15 bg-wine-900/40 flex items-center gap-2">
+<input id="chat-input" type="text" placeholder="Sorunu yaz..." class="wine-input flex-1 rounded-xl px-4 py-2.5 text-sm">
+<button onclick="sendChat()" class="silver-btn w-11 h-11 rounded-xl flex items-center justify-center shrink-0" aria-label="Gönder">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</div>
+</div>
+</div>
+
+<!-- VELİ İZİN BELGESİ MODAL -->
+<div id="permit-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+<div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closePermit()"></div>
+<div class="relative w-full max-w-3xl my-6">
+<div class="flex items-center justify-between gap-2 mb-3">
+<button onclick="window.print()" class="silver-btn px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+Yazdır / PDF
+</button>
+<button onclick="closePermit()" class="wine-btn px-4 py-2.5 rounded-xl text-sm font-medium">Kapat</button>
+</div>
+<div id="printable-permit" class="bg-white text-black rounded-2xl p-8 sm:p-10 shadow-2xl">
+<div class="text-center border-b-2 border-black pb-4 mb-6">
+<div class="text-xs tracking-widest uppercase mb-1">T.C. Millî Eğitim Bakanlığı</div>
+<div class="text-lg font-bold">TORBALI ATATÜRK ANADOLU LİSESİ</div>
+<div class="text-sm mt-1">I. Gençlik Çalıştayı — 23-24-25 Ocak 2027</div>
+</div>
+<h1 class="text-center text-xl font-bold tracking-wide mb-8">VELİ İZİN BELGESİ</h1>
+<p class="text-sm leading-relaxed mb-6">
+Torbalı Atatürk Anadolu Lisesi tarafından 23-24-25 Ocak 2027 tarihlerinde düzenlenecek olan I. Gençlik Çalıştayı'na,
+aşağıda bilgileri yer alan velisi bulunduğum öğrencimin katılmasına izin veriyorum. Etkinlik süresince okul yönetimi
+ve organizasyon komitesinin belirlediği kurallara uyulacağını beyan ederim.
+</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm mb-8">
+<div class="space-y-4">
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Öğrencinin Adı Soyadı:</span></div>
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Sınıfı / Şubesi:</span></div>
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Okul Numarası:</span></div>
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Telefon:</span></div>
+</div>
+<div class="space-y-4">
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Veli Adı Soyadı:</span></div>
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Veli Telefonu:</span></div>
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">Tarih:</span></div>
+<div class="border-b border-black/50 pb-1"><span class="text-black/60">İmza:</span></div>
+</div>
+</div>
+<p class="text-[11px] leading-relaxed text-black/70 border-t border-black/20 pt-4">
+Bu belge, öğrencinin etkinliğe katılımı ve etkinlik süresince ortaya çıkabilecek acil durumlarda gerekli
+müdahalelerin yapılabilmesi için düzenlenmiştir. Islak imzalı nüsha kayıt sırasında teslim edilecektir.
+</p>
+</div>
+</div>
+</div>
+
+<!-- ETKİLEŞİM SCRIPT'İ -->
+<script>
+// ---- Mobil menü ----
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (mobileMenuBtn && mobileMenu) {
+mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+mobileMenu.querySelectorAll('a').forEach(link => {
+link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+});
+}
+
+// ---- Navbar gölge efekti ----
+const siteHeader = document.querySelector('header');
+if (siteHeader) {
+window.addEventListener('scroll', () => {
+siteHeader.classList.toggle('shadow-[0_8px_30px_rgba(0,0,0,0.35)]', window.scrollY > 10);
+});
+}
+
+// ---- Chatbot ----
+function toggleChatbot(open) {
+const modal = document.getElementById('chatbot-modal');
+if (!modal) return;
+if (open === undefined) {
+modal.classList.toggle('hidden');
+} else if (open) {
+modal.classList.remove('hidden');
+const input = document.getElementById('chat-input');
+if (input) setTimeout(() => input.focus(), 50);
+} else {
+modal.classList.add('hidden');
+}
+}
+
+function escapeHtml(str) {
+return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function appendMessage(text, who) {
+const box = document.getElementById('chat-messages');
+if (!box) return;
+const wrapper = document.createElement('div');
+if (who === 'user') {
+wrapper.className = 'flex justify-end';
+wrapper.innerHTML = '<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-dustyrose-700/75 px-4 py-2.5 text-sm text-white">' + escapeHtml(text) + '</div>';
+} else {
+wrapper.className = 'flex justify-start';
+wrapper.innerHTML = '<div class="max-w-[82%] rounded-2xl rounded-bl-sm bg-wine-800/80 border border-silver-300/15 px-4 py-2.5 text-sm text-silver-100">' + escapeHtml(text) + '</div>';
+}
+box.appendChild(wrapper);
+box.scrollTop = box.scrollHeight;
+}
+
+function getBotReply(raw) {
+const t = (raw || '').toLowerCase();
+const has = (...words) => words.some(w => t.includes(w));
+if (has('ücret', 'ucret', 'para', 'fiyat', 'ücretsiz', 'ucretsiz')) {
+return 'I. Gençlik Çalıştayı katılımı ücretsizdir. Yalnızca ulaşım ve konaklama katılımcıya aittir.';
+}
+if (has('tarih', 'zaman', 'ne zaman', 'gün', 'gun')) {
+return 'Çalıştay 23-24-25 Ocak 2027 tarihlerinde, üç gün boyunca yapılacaktır.';
+}
+if (has('yer', 'konum', 'nerede', 'adres', 'ulaşım', 'ulasim')) {
+return 'Etkinlik Torbalı Atatürk Anadolu Lisesi kampüsünde, Torbalı / İzmir\'de gerçekleşecektir.';
+}
+if (has('komite', 'komiteler')) {
+return 'Altı komitemiz var: Genel Kurul, İnsan Hakları Konseyi, Güvenlik Konseyi, Ekonomik ve Sosyal Konsey, Çevre Programı ve UNESCO. Detaylar için "Komiteler" bölümüne bakabilirsin.';
+}
+if (has('izin', 'veli', 'belge', 'dilekçe', 'dilekce')) {
+return 'Veli izin belgesini "Kurallar & İzinler" bölümünden açıp yazdırabilir veya PDF olarak kaydedebilirsin.';
+}
+if (has('başvuru', 'basvuru', 'kayıt', 'kayit', 'form', 'nasıl')) {
+return 'Başvuru için sayfanın altındaki "Başvuru" formunu doldurabilirsin. Son başvuru tarihi 10 Ocak 2027\'dir.';
+}
+if (has('kural', 'kurallar', 'disiplin')) {
+return 'Çalıştay kuralları "Kurallar & İzinler" bölümünde listelenmiştir. Temel ilke karşılıklı saygı ve akademik dürüstlüktür.';
+}
+if (has('kıyafet', 'kiyafet', 'kod', 'dress')) {
+return 'Resmi açılış ve kapanışta koyu renk takım/elbise; komite oturumlarında smart-casual kıyafet beklenir.';
+}
+if (has('yemek', 'sertifika', 'ödül', 'odul', 'ikram')) {
+return 'Tüm katılımcılara katılım sertifikası verilir; öğle aralarında ikram sağlanacaktır.';
+}
+if (has('merhaba', 'selam', 'hey', 'günaydın', 'gunaydin')) {
+return 'Merhaba! Ben TAALGÇ Şartname Asistanı. Tarih, komiteler, başvuru veya izinler hakkında soru sorabilirsin.';
+}
+return 'Bunu tam anlayamadım. Tarih, konum, komiteler, başvuru, ücret veya veli izni hakkında sorabilirsin.';
+}
+
+function sendChat() {
+const input = document.getElementById('chat-input');
+if (!input) return;
+const value = input.value.trim();
+if (!value) return;
+appendMessage(value, 'user');
+input.value = '';
+setTimeout(() => appendMessage(getBotReply(value), 'bot'), 350);
+}
+
+function quickAsk(text) {
+appendMessage(text, 'user');
+setTimeout(() => appendMessage(getBotReply(text), 'bot'), 350);
+}
+
+const chatInput = document.getElementById('chat-input');
+if (chatInput) {
+chatInput.addEventListener('keydown', e => {
+if (e.key === 'Enter') {
+e.preventDefault();
+sendChat();
+}
+});
+}
+
+// ---- Veli izin belgesi modalı ----
+function openPermit() {
+const modal = document.getElementById('permit-modal');
+if (modal) modal.classList.remove('hidden');
+}
+function closePermit() {
+const modal = document.getElementById('permit-modal');
+if (modal) modal.classList.add('hidden');
+}
+
+// ---- Supabase istemcisi ----
+let supabaseClient = null;
+(function initSupabase() {
+const url = window.SUPABASE_URL;
+const key = window.SUPABASE_ANON_KEY;
+if (!url || !key || url.includes('YOUR_') || key.includes('YOUR_')) {
+console.warn('Supabase yapılandırması eksik. config.js dosyasındaki değerleri doldurun.');
+return;
+}
+try {
+supabaseClient = window.supabase.createClient(url, key);
+} catch (err) {
+console.error('Supabase başlatılamadı:', err);
+}
+})();
+
+function showFormError(message) {
+const box = document.getElementById('form-error');
+if (!box) return;
+box.textContent = message;
+box.classList.remove('hidden');
+}
+
+function clearFormError() {
+const box = document.getElementById('form-error');
+if (!box) return;
+box.textContent = '';
+box.classList.add('hidden');
+}
+
+function normalizePhone(value) {
+return (value || '').replace(/\D/g, '');
+}
+
+function validateApplication(data) {
+if (!data.full_name || data.full_name.length < 3) return 'Lütfen ad ve soyadınızı girin.';
+if (!data.school) return 'Lütfen okul adınızı girin.';
+if (!data.grade) return 'Lütfen sınıfınızı girin.';
+if (normalizePhone(data.phone).length < 10) return 'Lütfen geçerli bir telefon numarası girin.';
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return 'Lütfen geçerli bir e-posta adresi girin.';
+if (!data.committee) return 'Lütfen bir komite seçin.';
+if (!data.parent_consent) return 'Devam etmek için şartname ve veli izni onayını işaretlemelisiniz.';
+return null;
+}
+
+// ---- Başvuru formu ----
+async function handleApplication(event) {
+event.preventDefault();
+const form = event.target;
+if (form.dataset.submitting === 'true') return;
+
+const submitBtn = document.getElementById('submit-btn');
+const success = document.getElementById('form-success');
+clearFormError();
+
+const honeypot = (document.getElementById('website')?.value || '').trim();
+if (honeypot) {
+form.classList.add('hidden');
+if (success) {
+success.classList.remove('hidden');
+success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+return;
+}
+
+const data = {
+full_name: (document.getElementById('full_name')?.value || '').trim(),
+school: (document.getElementById('school')?.value || '').trim(),
+grade: (document.getElementById('grade')?.value || '').trim(),
+phone: (document.getElementById('phone')?.value || '').trim(),
+email: (document.getElementById('email')?.value || '').trim().toLowerCase(),
+committee: document.getElementById('committee')?.value || '',
+motivation: (document.getElementById('motivation')?.value || '').trim() || null,
+parent_consent: !!document.getElementById('parent_consent')?.checked,
+};
+
+const validationError = validateApplication(data);
+if (validationError) {
+showFormError(validationError);
+return;
+}
+
+if (!supabaseClient) {
+showFormError('Başvuru sistemi şu an yapılandırılmamış. Lütfen site yöneticisiyle iletişime geçin.');
+return;
+}
+
+form.dataset.submitting = 'true';
+if (submitBtn) {
+submitBtn.disabled = true;
+submitBtn.textContent = 'Gönderiliyor...';
+}
+
+try {
+const { error } = await supabaseClient.from('applications').insert(data);
+if (error) {
+if (error.code === '23505') {
+showFormError('Bu e-posta adresiyle zaten bir başvuru yapılmış.');
+} else {
+console.error('Başvuru hatası:', error);
+showFormError('Başvuru gönderilemedi. Lütfen tekrar deneyin.');
+}
+return;
+}
+
+form.classList.add('hidden');
+form.reset();
+if (success) {
+success.classList.remove('hidden');
+success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+} catch (err) {
+console.error('Bağlantı hatası:', err);
+showFormError('Bağlantı hatası. İnternetinizi kontrol edip tekrar deneyin.');
+} finally {
+form.dataset.submitting = 'false';
+if (submitBtn) {
+submitBtn.disabled = false;
+submitBtn.textContent = 'Başvuruyu Gönder';
+}
+}
+}
+
+// ---- ESC ile modalları kapat ----
+document.addEventListener('keydown', e => {
+if (e.key === 'Escape') {
+toggleChatbot(false);
+closePermit();
+}
+});
+</script>
+
+</body>
+</html>
