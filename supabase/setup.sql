@@ -9,7 +9,7 @@ create table if not exists public.applications (
   grade text not null,
   phone text not null,
   email text not null,
-  committee text not null check (committee in ('disec', 'unhrc', 'unsc', 'ecosoc', 'unep', 'unesco')),
+  committee text not null check (committee in ('disec', 'unhrc', 'unsc', 'ecosoc', 'unep', 'unesco', 'crisis')),
   motivation text,
   parent_consent boolean not null default false,
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected', 'waitlist'))

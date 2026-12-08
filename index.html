@@ -313,7 +313,7 @@ padding: 2rem;
 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-silver-200">
 <a href="#anasayfa" class="hover:text-white transition-colors">Ana Sayfa</a>
 <a href="#hakkinda" class="hover:text-white transition-colors">Hakkında & Değerler</a>
-<a href="#komiteler" class="hover:text-white transition-colors">Komiteler</a>
+<a href="#basvuru" class="hover:text-white transition-colors">Başvuru Yap</a>
 <a href="#program" class="hover:text-white transition-colors">Program</a>
 <a href="#kurallar" class="hover:text-white transition-colors">Kurallar & İzinler</a>
 <a href="#iletisim" class="hover:text-white transition-colors">İletişim</a>
@@ -343,7 +343,7 @@ Başvuru Yap
 <div id="mobile-menu" class="hidden lg:hidden border-t border-silver-300/15 bg-wine-950/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
 <a href="#anasayfa" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Ana Sayfa</a>
 <a href="#hakkinda" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Hakkında & Değerler</a>
-<a href="#komiteler" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Komiteler (6 Komite)</a>
+<a href="#basvuru" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Başvuru Yap</a>
 <a href="#program" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Program (23-25 Ocak 2027)</a>
 <a href="#kurallar" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Kurallar & İzinler</a>
 <a href="#iletisim" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Yönetim & İletişim</a>
@@ -399,7 +399,7 @@ Diplomasi, eleştirel düşünme ve gençliğin enerjisini aynı çatı altında
 
 <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-16">
 <a href="#basvuru" class="silver-btn px-8 py-3.5 rounded-xl text-sm tracking-wide w-full sm:w-auto text-center">Başvuru Yap</a>
-<a href="#komiteler" class="wine-btn px-8 py-3.5 rounded-xl text-sm font-medium w-full sm:w-auto text-center">Komiteleri Keşfet</a>
+<a href="#hakkinda" class="wine-btn px-8 py-3.5 rounded-xl text-sm font-medium w-full sm:w-auto text-center">Hakkında</a>
 </div>
 
 <!-- İstatistik Kartları -->
@@ -469,11 +469,11 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </section>
 
 <!-- 4. KOMİTELER -->
-<section id="komiteler" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<section id="basvuru" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-14">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Komiteler</span>
-<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Altı Komite, Tek Amaç</h2>
+<h2 class="font-serif text-3xl sm:text-5xl font-bold silver-text mt-3 mb-4">Yedi Komite, Tek Amaç</h2>
 <p class="mx-auto max-w-2xl text-sm sm:text-base font-light leading-relaxed text-silver-300/80">İlgi alanına göre bir komite seç, uzmanlaş ve üç gün boyunca dünya gündemine yön veren tartışmaların parçası ol.</p>
 </div>
 
@@ -488,9 +488,10 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Genel Kurul</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed flex-1">Silahsızlanma ve Uluslararası Güvenlik. Kitle imha silahları, silah ticareti ve küresel güvenlik mimarisi masada.</p>
-<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
 <span>Genel Kurul</span><span>~40 Delege</span>
 </div>
+<button onclick="scrollToForm('disec')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
 </article>
 <!-- Komite 2 -->
 <article class="glass-card rounded-2xl p-6 flex flex-col">
@@ -502,9 +503,10 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <h3 class="font-serif text-xl font-bold text-silver-100 mb-1">İnsan Hakları Konseyi</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed flex-1">Temel haklar, ifade özgürlüğü ve kırılgan grupların korunması. İnsan onurunu merkeze alan çözümler.</p>
-<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
 <span>İnsan Hakları</span><span>~35 Delege</span>
 </div>
+<button onclick="scrollToForm('unhrc')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
 </article>
 <!-- Komite 3 -->
 <article class="glass-card rounded-2xl p-6 flex flex-col">
@@ -516,9 +518,10 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Güvenlik Konseyi</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed flex-1">Uluslararası barış ve güvenlik. Bölgesel çatışmalar, barışı koruma ve kriz yönetimi senaryoları.</p>
-<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
 <span>Güvenlik</span><span>~15 Delege</span>
 </div>
+<button onclick="scrollToForm('unsc')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
 </article>
 <!-- Komite 4 -->
 <article class="glass-card rounded-2xl p-6 flex flex-col">
@@ -530,9 +533,10 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Ekonomik ve Sosyal Konsey</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed flex-1">Sürdürülebilir kalkınma, yoksullukla mücadele ve eşitsizlik. Ekonomik adaletin küresel boyutları.</p>
-<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
 <span>Kalkınma</span><span>~35 Delege</span>
 </div>
+<button onclick="scrollToForm('ecosoc')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
 </article>
 <!-- Komite 5 -->
 <article class="glass-card rounded-2xl p-6 flex flex-col">
@@ -544,9 +548,10 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Çevre Programı</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed flex-1">İklim krizi, yenilenebilir enerji ve yeşil dönüşüm. Gezegenin geleceği için somut politikalar.</p>
-<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
 <span>Çevre</span><span>~35 Delege</span>
 </div>
+<button onclick="scrollToForm('unep')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
 </article>
 <!-- Komite 6 -->
 <article class="glass-card rounded-2xl p-6 flex flex-col">
@@ -558,9 +563,25 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <h3 class="font-serif text-xl font-bold text-silver-100 mb-1">Bilim, Eğitim ve Kültür</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed flex-1">Eğitimde fırsat eşitliği, kültürel mirasın korunması ve bilimsel iş birliği.</p>
-<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
 <span>Eğitim & Kültür</span><span>~35 Delege</span>
 </div>
+<button onclick="scrollToForm('unesco')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
+</article>
+<!-- Komite 7 - KRİZ KOMİTESİ -->
+<article class="glass-card rounded-2xl p-6 flex flex-col border-2 border-dustyrose-600/40">
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-dustyrose-700/30 border border-dustyrose-600/40 flex items-center justify-center">
+<svg class="w-5 h-5 text-dustyrose-400" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+</div>
+<span class="text-[10px] font-semibold tracking-widest uppercase text-dustyrose-400">KRİZ</span>
+</div>
+<h3 class="font-serif text-xl font-bold text-dustyrose-400 mb-1">Kriz Komitesi</h3>
+<p class="text-sm text-silver-300/80 leading-relaxed flex-1">Ani gelişen kriz senaryolarında hızlı karar alma ve müzakere. Yoğun tempo, beklenmedik gelişmeler.</p>
+<div class="mt-4 pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400 mb-3">
+<span>Kriz Yönetimi</span><span>~20 Delege</span>
+</div>
+<button onclick="scrollToForm('crisis')" class="silver-btn w-full py-2.5 rounded-xl text-sm">Başvuru Yap</button>
 </article>
 </div>
 </div>
@@ -716,8 +737,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 </section>
 
-<!-- 8. BAŞVURU -->
-<section id="basvuru" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+<!-- 8. BAŞVURU FORMU -->
+<section id="basvuru-form" class="hidden relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
 <div class="max-w-3xl mx-auto">
 <div class="text-center mb-12">
 <span class="text-xs tracking-[0.28em] uppercase text-dustyrose-400 font-medium">Başvuru</span>
@@ -762,6 +783,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <option value="ecosoc">Ekonomik ve Sosyal Konsey (ECOSOC)</option>
 <option value="unep">Çevre Programı (UNEP)</option>
 <option value="unesco">Bilim, Eğitim ve Kültür (UNESCO)</option>
+<option value="crisis">Kriz Komitesi (KRİZ)</option>
 </select>
 </div>
 <div>
@@ -804,8 +826,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <p class="text-xs text-silver-400/80 text-center">© 2027 Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı. Tüm hakları saklıdır.</p>
 <div class="flex items-center gap-5 text-xs text-silver-300/80">
 <a href="#hakkinda" class="hover:text-white transition-colors">Hakkında</a>
-<a href="#komiteler" class="hover:text-white transition-colors">Komiteler</a>
-<a href="#basvuru" class="hover:text-white transition-colors">Başvuru</a>
+<a href="#basvuru" class="hover:text-white transition-colors">Komiteler</a>
+<a href="#basvuru-form" class="hover:text-white transition-colors">Başvuru</a>
 </div>
 </div>
 </footer>
@@ -921,7 +943,7 @@ siteHeader.classList.toggle('shadow-[0_8px_30px_rgba(0,0,0,0.35)]', window.scrol
 }
 
 // ---- Tek Bölüm Görünümü (sekmeli geçiş) ----
-const SECTION_IDS = ['anasayfa', 'hakkinda', 'komiteler', 'program', 'kurallar', 'iletisim', 'basvuru'];
+const SECTION_IDS = ['anasayfa', 'hakkinda', 'basvuru', 'basvuru-form', 'program', 'kurallar', 'iletisim'];
 
 function showSection(id) {
 if (!SECTION_IDS.includes(id)) id = 'anasayfa';
@@ -931,6 +953,15 @@ section.classList.toggle('hidden', section.id !== id);
 const menu = document.getElementById('mobile-menu');
 if (menu) menu.classList.add('hidden');
 window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function scrollToForm(committee) {
+showSection('basvuru-form');
+setTimeout(() => {
+const select = document.getElementById('committee');
+if (select && committee) select.value = committee;
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}, 50);
 }
 
 document.addEventListener('click', e => {
