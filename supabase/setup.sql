@@ -1,5 +1,6 @@
--- TAALGÇ Gençlik Çalıştayı - Başvuru tablosu
+-- TAALGÇ Gençlik Çalıştayı - Başvuru tablosu (güncel şema)
 -- Supabase Dashboard -> SQL Editor içinde bu dosyayı çalıştırın.
+-- Not: Mevcut bir veritabanını güncellemek için migration_roles.sql kullanın.
 
 create table if not exists public.applications (
   id uuid primary key default gen_random_uuid(),
@@ -9,13 +10,24 @@ create table if not exists public.applications (
   grade text not null,
   phone text not null,
   email text not null,
-  committee text not null check (committee in ('disec', 'unhrc', 'unsc', 'ecosoc', 'unep', 'unesco', 'crisis')),
+  application_type text not null check (application_type in ('basin','chair_board','komite_baskan_vekil','delegasyon_admin','gozlemci','delege')),
+  committee_1 text check (committee_1 is null or committee_1 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
+  committee_2 text check (committee_2 is null or committee_2 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
+  committee_3 text check (committee_3 is null or committee_3 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
   motivation text,
   parent_consent boolean not null default false,
-  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected', 'waitlist'))
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected', 'waitlist')),
+  constraint applications_delegate_committees_check check (
+    (application_type is distinct from 'delege'
+      and committee_1 is null and committee_2 is null and committee_3 is null)
+    or
+    (application_type = 'delege'
+      and committee_1 is not null and committee_2 is not null and committee_3 is not null
+      and committee_1 <> committee_2 and committee_1 <> committee_3 and committee_2 <> committee_3)
+  )
 );
 
--- Aynı e-posta ile mükerrer başvuruyu engelle
+-- Aynı e-posta ile mükerrer başvuruyu engelle (tek başvuru hakkı)
 create unique index if not exists applications_email_key
   on public.applications (lower(email));
 
@@ -35,7 +47,7 @@ revoke all on public.applications from anon;
 
 -- Yalnızca form alanlarına INSERT ver.
 -- status / id / created_at istemci tarafından yazılamaz; status daima varsayılan ('pending') kalır.
-grant insert (full_name, school, grade, phone, email, committee, motivation, parent_consent)
+grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, motivation, parent_consent)
   on public.applications to anon;
 
 -- Başvuruları Supabase Table Editor'dan görüntüleyin.
