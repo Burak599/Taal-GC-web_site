@@ -167,6 +167,30 @@ border: 1px solid rgba(216, 220, 227, 0.15);
 background: #702945;
 }
 
+/* AI-slop azaltma: sade butonlar, ikon çipleri ve kicker'lar */
+.silver-btn:not([class~="rounded-full"]) {
+border-radius: 4px !important;
+}
+.silver-btn {
+box-shadow: none;
+letter-spacing: 0.01em;
+}
+.wine-btn {
+background: transparent;
+}
+.wine-btn:hover {
+background: rgba(112, 41, 69, 0.35);
+}
+[class~="bg-wine-900/70"][class~="w-11"],
+[class~="bg-wine-900/70"][class~="w-9"] {
+background: transparent !important;
+border-color: transparent !important;
+}
+[class*="tracking-[0.28em]"] {
+letter-spacing: 0.14em !important;
+text-transform: none !important;
+}
+
 /* Yazdırma Stili (Veli İzin Belgesi Modalı için) */
 @media print {
 body * {
