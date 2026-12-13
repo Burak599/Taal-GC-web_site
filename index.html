@@ -167,7 +167,7 @@ border: 1px solid rgba(216, 220, 227, 0.15);
 background: #702945;
 }
 
-/* AI-slop azaltma: sade butonlar, ikon çipleri ve kicker'lar */
+/* AI-slop azaltma: sade butonlar, çipler, başlıklar */
 .silver-btn:not([class~="rounded-full"]) {
 border-radius: 4px !important;
 }
@@ -178,6 +178,9 @@ letter-spacing: 0.01em;
 .wine-btn {
 background: transparent;
 }
+.wine-btn:not([class~="rounded-full"]) {
+border-radius: 4px !important;
+}
 .wine-btn:hover {
 background: rgba(112, 41, 69, 0.35);
 }
@@ -187,8 +190,27 @@ background: transparent !important;
 border-color: transparent !important;
 }
 [class*="tracking-[0.28em]"] {
-letter-spacing: 0.14em !important;
-text-transform: none !important;
+display: none !important;
+}
+.glass-card {
+border-radius: 10px !important;
+}
+.wine-input {
+border-radius: 8px !important;
+}
+section .text-center.mb-14,
+section .text-center.mb-12 {
+text-align: left;
+}
+section .text-center.mb-14 > p,
+section .text-center.mb-12 > p {
+margin-left: 0;
+margin-right: 0;
+}
+h2.font-serif,
+h3.font-serif {
+font-family: 'Inter', sans-serif !important;
+letter-spacing: -0.02em;
 }
 
 /* Yazdırma Stili (Veli İzin Belgesi Modalı için) */
@@ -216,47 +238,13 @@ padding: 2rem;
 <!-- Yumuşak Bulanık Işıklı Gradient Arka Plan Katmanları -->
 <div class="satin-backdrop"></div>
 
-<!-- Ortak SVG Gümüş Metalik Gradient Tanımı -->
-<svg width="0" height="0" class="hidden" aria-hidden="true">
-<defs>
-<linearGradient id="silverMetallicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-<stop offset="0%" stop-color="#ffffff" />
-<stop offset="32%" stop-color="#d8dce3" />
-<stop offset="65%" stop-color="#9aa1ad" />
-<stop offset="100%" stop-color="#f3eff2" />
-</linearGradient>
-<linearGradient id="silverRingGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#8b929e" />
-<stop offset="50%" stop-color="#ffffff" />
-<stop offset="100%" stop-color="#b5bcc7" />
-</linearGradient>
-</defs>
-</svg>
-
 <!-- 1. ÜST NAVİGASYON MENÜSÜ -->
 <header class="glass-nav sticky top-0 z-40 transition-all duration-300">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex items-center justify-between h-20">
 <!-- TAALGÇ Gümüş Metalik Logo & İsim -->
 <a href="#anasayfa" class="flex items-center gap-3.5 group">
-<div class="relative w-12 h-12 flex items-center justify-center rounded-xl bg-wine-900/80 border border-silver-300/25 shadow-lg group-hover:border-silver-200/50 transition-all">
-<!-- Orijinal Akademik Gümüş TAALGÇ Amblemi -->
-<svg viewBox="0 0 100 100" class="w-9 h-9 drop-shadow-[0_2px_6px_rgba(255,255,255,0.2)]">
-<!-- Dış Zarif Çerçeve -->
-<circle cx="50" cy="50" r="45" fill="none" stroke="url(#silverRingGrad)" stroke-width="2.2" />
-<circle cx="50" cy="50" r="39" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="0.9" stroke-dasharray="3 2" />
-<!-- Akademik Defne Dalları (Sol ve Sağ) -->
-<path d="M27 72 C18 60, 17 42, 26 28 M24 64 L18 61 M22 54 L16 50 M22 44 L17 39 M24 35 L20 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
-<path d="M73 72 C82 60, 83 42, 74 28 M76 64 L82 61 M78 54 L84 50 M78 44 L83 39 M76 35 L80 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
-<!-- Merkez Bilgelik Meşalesi & Yıldız -->
-<path d="M50 16 L52.2 21.5 L58 22 L53.5 25.8 L54.8 31.5 L50 28.4 L45.2 31.5 L46.5 25.8 L42 22 L47.8 21.5 Z" fill="url(#silverMetallicGrad)" />
-<path d="M46 36 L54 36 L52 62 L48 62 Z" fill="url(#silverMetallicGrad)" />
-<path d="M41 37 Q50 42 59 37" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2.2" stroke-linecap="round" />
-<!-- Alt Kurdele & TAALGÇ Monogram -->
-<rect x="24" y="65" width="52" height="15" rx="4" fill="#240a1d" stroke="url(#silverMetallicGrad)" stroke-width="1.5" />
-<text x="50" y="75.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="url(#silverMetallicGrad)">TAALGÇ</text>
-</svg>
-</div>
+<div class="w-11 h-11 flex items-center justify-center border border-silver-300/40 font-serif text-lg font-bold text-silver-100 group-hover:border-silver-200/70 transition-colors">TA</div>
 <div class="flex flex-col">
 <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider silver-text leading-none">TAALGÇ</span>
 <span class="text-[10px] sm:text-xs text-silver-200/80 tracking-widest uppercase mt-1">I. Gençlik Çalıştayı</span>
@@ -275,7 +263,7 @@ padding: 2rem;
 
 <!-- Sağ Aksiyon Butonları -->
 <div class="hidden sm:flex items-center gap-3">
-<button onclick="toggleChatbot(true)" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-medium">SSS</button>
+<button onclick="toggleChatbot(true)" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-medium">Rehber</button>
 <a href="#basvuru" class="silver-btn px-5 py-2.5 rounded-xl text-sm tracking-wide">
 Başvuru Yap
 </a>
@@ -300,7 +288,7 @@ Başvuru Yap
 <a href="#iletisim" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Yönetim & İletişim</a>
 <div class="pt-3 flex flex-col gap-2.5">
 <button onclick="toggleChatbot(true); document.getElementById('mobile-menu').classList.add('hidden')" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">
-Şartname & Sıkça Sorulan Sorular
+Bilgi Rehberi
 </button>
 <a href="#basvuru" class="silver-btn w-full py-3 rounded-xl text-center text-sm">
 Hemen Başvuru Yap
@@ -321,26 +309,9 @@ Hemen Başvuru Yap
 </div>
 
 <div class="flex justify-center mb-10 -mt-3">
-<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-400/35 text-emerald-200 shadow-lg">
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-wine-900/50 border border-silver-300/25 text-silver-200">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16V6a2 2 0 012-2h12a2 2 0 012 2v10M4 16h16M7 16v2.5A1.5 1.5 0 018.5 20h0A1.5 1.5 0 0110 18.5V16m7 0v2.5a1.5 1.5 0 001.5 1.5h0a1.5 1.5 0 001.5-1.5V16M6 10h12"/></svg>
 <span class="text-xs sm:text-sm font-medium tracking-wide">Halkapınar &amp; Fahrettin Altay'dan ücretsiz servis</span>
-</div>
-</div>
-
-<!-- Büyük Gümüş Metalik Amblem -->
-<div class="flex justify-center mb-7">
-<div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-wine-800/70 via-plum-900/80 to-wine-950/90 border border-silver-300/30 flex items-center justify-center shadow-[0_15px_45px_rgba(15,3,10,0.65)]">
-<svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-22 sm:h-22 drop-shadow-[0_4px_12px_rgba(255,255,255,0.22)]">
-<circle cx="50" cy="50" r="45" fill="none" stroke="url(#silverRingGrad)" stroke-width="2" />
-<circle cx="50" cy="50" r="39" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="0.9" stroke-dasharray="3 2" />
-<path d="M27 72 C18 60, 17 42, 26 28 M24 64 L18 61 M22 54 L16 50 M22 44 L17 39 M24 35 L20 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
-<path d="M73 72 C82 60, 83 42, 74 28 M76 64 L82 61 M78 54 L84 50 M78 44 L83 39 M76 35 L80 30" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2" stroke-linecap="round"/>
-<path d="M50 15 L52.4 21 L58.8 21.5 L53.9 25.6 L55.3 31.8 L50 28.5 L44.7 31.8 L46.1 25.6 L41.2 21.5 L47.6 21 Z" fill="url(#silverMetallicGrad)" />
-<path d="M46 36 L54 36 L52 62 L48 62 Z" fill="url(#silverMetallicGrad)" />
-<path d="M41 37 Q50 42 59 37" fill="none" stroke="url(#silverMetallicGrad)" stroke-width="2.2" stroke-linecap="round" />
-<rect x="23" y="65" width="54" height="15" rx="4" fill="#1a0714" stroke="url(#silverMetallicGrad)" stroke-width="1.5" />
-<text x="50" y="75.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="url(#silverMetallicGrad)">TAALGÇ</text>
-</svg>
 </div>
 </div>
 
@@ -360,20 +331,15 @@ Diplomasi, eleştirel düşünme ve gençliğin enerjisini aynı çatı altında
 <a href="#hakkinda" class="wine-btn px-8 py-3.5 rounded-xl text-sm font-medium w-full sm:w-auto text-center">Hakkında</a>
 </div>
 
-<!-- İstatistik Kartları -->
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 max-w-3xl mx-auto">
-<div class="glass-card rounded-2xl px-4 py-6 text-center">
-<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">7</div>
-<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Komite</div>
-</div>
-<div class="glass-card rounded-2xl px-4 py-6 text-center">
-<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">3</div>
-<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Gün</div>
-</div>
-<div class="glass-card rounded-2xl px-4 py-6 text-center">
-<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">10 Ocak</div>
-<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Son Başvuru</div>
-</div>
+<!-- Kısa Bilgiler -->
+<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-silver-300/80">
+<span><span class="font-semibold text-silver-100">7</span> komite</span>
+<span class="w-1 h-1 rounded-full bg-silver-400/50"></span>
+<span><span class="font-semibold text-silver-100">3</span> gün</span>
+<span class="w-1 h-1 rounded-full bg-silver-400/50"></span>
+<span>23–25 Ocak 2027</span>
+<span class="w-1 h-1 rounded-full bg-silver-400/50"></span>
+<span>Son başvuru <span class="font-semibold text-silver-100">10 Ocak</span></span>
 </div>
 </div>
 </section>
@@ -592,9 +558,9 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </ul>
 </div>
 </div>
-<div class="mt-5 glass-card rounded-2xl p-6 flex items-start gap-4 border-emerald-400/25">
-<div class="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center shrink-0">
-<svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16V6a2 2 0 012-2h12a2 2 0 012 2v10M4 16h16M7 16v2.5A1.5 1.5 0 018.5 20h0A1.5 1.5 0 0110 18.5V16m7 0v2.5a1.5 1.5 0 001.5 1.5h0a1.5 1.5 0 001.5-1.5V16M6 10h12"/></svg>
+<div class="mt-5 glass-card rounded-2xl p-6 flex items-start gap-4 border-silver-300/25">
+<div class="w-11 h-11 rounded-xl bg-wine-900/50 border border-silver-300/20 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16V6a2 2 0 012-2h12a2 2 0 012 2v10M4 16h16M7 16v2.5A1.5 1.5 0 018.5 20h0A1.5 1.5 0 0110 18.5V16m7 0v2.5a1.5 1.5 0 001.5 1.5h0a1.5 1.5 0 001.5-1.5V16M6 10h12"/></svg>
 </div>
 <div>
 <h3 class="font-serif text-lg font-bold text-silver-100 mb-1">Ücretsiz Servis</h3>
@@ -636,8 +602,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <div class="glass-card rounded-2xl p-6">
 <h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Sorun mu var?</h3>
-<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Şartname, kurallar, servis ve izinlerle ilgili hızlı yanıtlar için SSS'ye göz at.</p>
-<button onclick="toggleChatbot(true)" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">Sıkça Sorulan Sorular</button>
+<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Şartname, kurallar, servis ve izinlerle ilgili kısa yanıtlar için Rehber'e göz at.</p>
+<button onclick="toggleChatbot(true)" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">Bilgi Rehberi</button>
 </div>
 </div>
 </div>
@@ -854,12 +820,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <footer class="relative border-t border-silver-300/12 py-10 px-4 sm:px-6 lg:px-8">
 <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-wine-900/80 border border-silver-300/25 flex items-center justify-center">
-<svg viewBox="0 0 100 100" class="w-7 h-7">
-<circle cx="50" cy="50" r="45" fill="none" stroke="url(#silverRingGrad)" stroke-width="2.4"/>
-<path d="M50 20 L52 26 L58 26.5 L53.5 30.2 L54.8 36 L50 33 L45.2 36 L46.5 30.2 L42 26.5 L48 26 Z" fill="url(#silverMetallicGrad)"/>
-</svg>
-</div>
+<div class="w-10 h-10 flex items-center justify-center border border-silver-300/40 font-serif text-base font-bold text-silver-100">TA</div>
 <div>
 <div class="font-serif text-lg font-bold silver-text leading-none">TAALGÇ</div>
 <div class="text-[10px] text-silver-400 tracking-wider uppercase mt-1">I. Gençlik Çalıştayı</div>
@@ -875,7 +836,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </footer>
 
 <!-- Floating Chatbot Butonu -->
-<button onclick="toggleChatbot(true)" class="fixed bottom-5 right-5 z-40 sm:hidden w-14 h-14 rounded-full silver-btn flex items-center justify-center shadow-2xl" aria-label="Sıkça Sorulan Sorular">
+<button onclick="toggleChatbot(true)" class="fixed bottom-5 right-5 z-40 sm:hidden w-14 h-14 rounded-full silver-btn flex items-center justify-center shadow-2xl" aria-label="Bilgi Rehberi">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
 </button>
 
@@ -889,8 +850,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
 </div>
 <div>
-<div class="font-serif text-base font-bold text-silver-100 leading-none">Sıkça Sorulan Sorular</div>
-<div class="text-[10px] text-silver-400 mt-1">Hızlı bilgi</div>
+<div class="font-serif text-base font-bold text-silver-100 leading-none">Bilgi Rehberi</div>
+<div class="text-[10px] text-silver-400 mt-1">Kısa yanıtlar</div>
 </div>
 </div>
 <button onclick="toggleChatbot(false)" class="p-2 rounded-lg text-silver-300 hover:text-white hover:bg-wine-800/60 transition-colors" aria-label="Kapat">
