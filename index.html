@@ -45,27 +45,6 @@ silver: {
 500: '#7a8290',
 }
 },
-animation: {
-'aurora-slow': 'auroraFloat 18s ease-in-out infinite alternate',
-'aurora-reverse': 'auroraFloatReverse 22s ease-in-out infinite alternate',
-'pulse-soft': 'pulseSoft 6s ease-in-out infinite',
-},
-keyframes: {
-auroraFloat: {
-'0%': { transform: 'translate(0%, 0%) scale(1) rotate(0deg)' },
-'50%': { transform: 'translate(4%, -3%) scale(1.08) rotate(3deg)' },
-'100%': { transform: 'translate(-3%, 4%) scale(0.96) rotate(-2deg)' },
-},
-auroraFloatReverse: {
-'0%': { transform: 'translate(0%, 0%) scale(1.05) rotate(0deg)' },
-'50%': { transform: 'translate(-5%, 3%) scale(0.95) rotate(-4deg)' },
-'100%': { transform: 'translate(3%, -4%) scale(1.06) rotate(2deg)' },
-},
-pulseSoft: {
-'0%, 100%': { opacity: '0.55' },
-'50%': { opacity: '0.85' },
-}
-}
 }
 }
 }
@@ -83,59 +62,22 @@ position: fixed;
 inset: 0;
 z-index: -2;
 background:
-radial-gradient(circle at 15% 18%, rgba(138, 59, 88, 0.38) 0%, transparent 48%),
-radial-gradient(circle at 82% 22%, rgba(89, 17, 48, 0.55) 0%, transparent 52%),
-radial-gradient(circle at 52% 55%, rgba(77, 25, 61, 0.50) 0%, transparent 58%),
-radial-gradient(circle at 20% 85%, rgba(61, 12, 34, 0.65) 0%, transparent 50%),
-radial-gradient(circle at 88% 82%, rgba(112, 41, 69, 0.42) 0%, transparent 48%),
-linear-gradient(145deg, #1a0714 0%, #2b0918 35%, #3b1332 68%, #240a1d 100%);
+radial-gradient(ellipse at 50% 0%, rgba(77, 25, 61, 0.45) 0%, transparent 60%),
+#1a0714;
 }
 
-.aurora-orb-1 {
-position: fixed;
-top: -12%;
-left: -8%;
-width: 65vw;
-height: 65vw;
-border-radius: 9999px;
-background: radial-gradient(circle, rgba(138, 59, 88, 0.34) 0%, rgba(74, 14, 46, 0.16) 45%, transparent 72%);
-filter: blur(85px);
-z-index: -1;
-pointer-events: none;
+.satin-backdrop::after {
+content: "";
+position: absolute;
+inset: 0;
+opacity: 0.035;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.aurora-orb-2 {
-position: fixed;
-bottom: -15%;
-right: -10%;
-width: 70vw;
-height: 70vw;
-border-radius: 9999px;
-background: radial-gradient(circle, rgba(89, 17, 48, 0.44) 0%, rgba(59, 19, 50, 0.22) 50%, transparent 75%);
-filter: blur(95px);
-z-index: -1;
-pointer-events: none;
-}
-
-.aurora-orb-3 {
-position: fixed;
-top: 32%;
-left: 38%;
-width: 55vw;
-height: 45vw;
-border-radius: 9999px;
-background: radial-gradient(ellipse, rgba(112, 41, 69, 0.28) 0%, rgba(43, 9, 24, 0.1) 55%, transparent 75%);
-filter: blur(100px);
-z-index: -1;
-pointer-events: none;
-}
-
-/* Gümüş Metalik Tipografi ve Çizgiler */
+/* Düz gümüş tipografi */
 .silver-text {
-background: linear-gradient(135deg, #ffffff 0%, #e4e7ed 35%, #b8c0cc 68%, #f3eff2 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
+color: #e9e3e8;
+-webkit-text-fill-color: currentColor;
 }
 
 .silver-border-subtle {
@@ -144,57 +86,48 @@ border: 1px solid rgba(216, 220, 227, 0.18);
 
 .silver-border-glow {
 border: 1px solid rgba(216, 220, 227, 0.28);
-box-shadow: 0 8px 32px rgba(14, 3, 10, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+box-shadow: 0 8px 32px rgba(14, 3, 10, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Koyu Mürdüm / Bordo Glassmorphism Kartlar */
+/* Sade kartlar */
 .glass-card {
-background: linear-gradient(155deg, rgba(59, 19, 50, 0.46) 0%, rgba(36, 10, 29, 0.62) 100%);
-backdrop-filter: blur(18px);
--webkit-backdrop-filter: blur(18px);
+background: rgba(43, 9, 24, 0.55);
 border: 1px solid rgba(216, 220, 227, 0.16);
-box-shadow: 0 12px 36px rgba(15, 4, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+box-shadow: 0 6px 20px rgba(10, 3, 8, 0.35);
+transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .glass-card:hover {
-background: linear-gradient(155deg, rgba(77, 25, 61, 0.56) 0%, rgba(43, 9, 24, 0.72) 100%);
-border-color: rgba(216, 220, 227, 0.34);
-transform: translateY(-3px);
-box-shadow: 0 18px 44px rgba(15, 4, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+background: rgba(53, 15, 38, 0.62);
+border-color: rgba(216, 220, 227, 0.3);
 }
 
 .glass-nav {
-background: rgba(26, 7, 20, 0.74);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
+background: rgba(26, 7, 20, 0.95);
 border-bottom: 1px solid rgba(216, 220, 227, 0.14);
 }
 
 .silver-btn {
-background: linear-gradient(135deg, #f3eff2 0%, #d8dce3 50%, #b4bcc8 100%);
+background: #e2d9df;
 color: #240a1d;
 font-weight: 600;
-box-shadow: 0 4px 20px rgba(216, 220, 227, 0.22), inset 0 1px 0 #ffffff;
-transition: all 0.3s ease;
+box-shadow: 0 2px 8px rgba(10, 3, 8, 0.3);
+transition: background-color 0.25s ease;
 }
 
 .silver-btn:hover {
-background: linear-gradient(135deg, #ffffff 0%, #e5e8ee 50%, #c6cdd8 100%);
-box-shadow: 0 6px 26px rgba(243, 239, 242, 0.35);
-transform: translateY(-1px);
+background: #f3eff2;
 }
 
 .wine-btn {
-background: linear-gradient(135deg, rgba(112, 41, 69, 0.55) 0%, rgba(59, 19, 50, 0.75) 100%);
+background: rgba(74, 14, 46, 0.85);
 border: 1px solid rgba(216, 220, 227, 0.28);
 color: #f3eff2;
-backdrop-filter: blur(12px);
-transition: all 0.3s ease;
+transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .wine-btn:hover {
-background: linear-gradient(135deg, rgba(138, 59, 88, 0.7) 0%, rgba(74, 14, 46, 0.85) 100%);
+background: rgba(112, 41, 69, 0.9);
 border-color: rgba(243, 239, 242, 0.5);
 }
 
@@ -258,9 +191,6 @@ padding: 2rem;
 
 <!-- Yumuşak Bulanık Işıklı Gradient Arka Plan Katmanları -->
 <div class="satin-backdrop"></div>
-<div class="aurora-orb-1 animate-aurora-slow"></div>
-<div class="aurora-orb-2 animate-aurora-reverse"></div>
-<div class="aurora-orb-3 animate-pulse-soft"></div>
 
 <!-- Ortak SVG Gümüş Metalik Gradient Tanımı -->
 <svg width="0" height="0" class="hidden" aria-hidden="true">
@@ -321,10 +251,7 @@ padding: 2rem;
 
 <!-- Sağ Aksiyon Butonları -->
 <div class="hidden sm:flex items-center gap-3">
-<button onclick="toggleChatbot(true)" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-<span>Şartname Asistanı</span>
-</button>
+<button onclick="toggleChatbot(true)" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-medium">SSS</button>
 <a href="#basvuru" class="silver-btn px-5 py-2.5 rounded-xl text-sm tracking-wide">
 Başvuru Yap
 </a>
@@ -340,7 +267,7 @@ Başvuru Yap
 </div>
 
 <!-- Mobil Açılır Menü -->
-<div id="mobile-menu" class="hidden lg:hidden border-t border-silver-300/15 bg-wine-950/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
+<div id="mobile-menu" class="hidden lg:hidden border-t border-silver-300/15 bg-wine-950/95 px-4 pt-3 pb-6 space-y-2">
 <a href="#anasayfa" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Ana Sayfa</a>
 <a href="#hakkinda" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Hakkında & Değerler</a>
 <a href="#basvuru" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Başvuru Yap</a>
@@ -349,7 +276,7 @@ Başvuru Yap
 <a href="#iletisim" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Yönetim & İletişim</a>
 <div class="pt-3 flex flex-col gap-2.5">
 <button onclick="toggleChatbot(true); document.getElementById('mobile-menu').classList.add('hidden')" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">
-Şartname & Kural Chatbotu
+Şartname & Sıkça Sorulan Sorular
 </button>
 <a href="#basvuru" class="silver-btn w-full py-3 rounded-xl text-center text-sm">
 Hemen Başvuru Yap
@@ -362,7 +289,7 @@ Hemen Başvuru Yap
 <section id="anasayfa" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
 <div class="max-w-6xl mx-auto text-center">
 <!-- Tarih & Konum Rozeti -->
-<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-plum-800/60 border border-silver-300/25 backdrop-blur-md mb-8 shadow-lg">
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-plum-800/60 border border-silver-300/25 mb-8 shadow-lg">
 <span class="w-2 h-2 rounded-full bg-silver-100"></span>
 <span class="text-xs sm:text-sm font-medium tracking-[0.2em] text-silver-100 uppercase">
 23 - 24 - 25 Ocak 2027 &bull; Torbalı / İzmir
@@ -420,8 +347,8 @@ Diplomasi, eleştirel düşünme ve gençliğin enerjisini aynı çatı altında
 <div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Gün</div>
 </div>
 <div class="glass-card rounded-2xl px-4 py-6 text-center">
-<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">1</div>
-<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Ortak Gelecek</div>
+<div class="font-serif text-3xl sm:text-4xl font-bold silver-text">10 Ocak</div>
+<div class="mt-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-silver-300/80">Son Başvuru</div>
 </div>
 </div>
 </div>
@@ -685,8 +612,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <div class="glass-card rounded-2xl p-6">
 <h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Sorun mu var?</h3>
-<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Şartname, kurallar veya izinlerle ilgili sorularını Şartname Asistanı'na sorabilirsin.</p>
-<button onclick="toggleChatbot(true)" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">Şartname Asistanı</button>
+<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Şartname, kurallar, servis ve izinlerle ilgili hızlı yanıtlar için SSS'ye göz at.</p>
+<button onclick="toggleChatbot(true)" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">Sıkça Sorulan Sorular</button>
 </div>
 </div>
 </div>
@@ -924,13 +851,13 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </footer>
 
 <!-- Floating Chatbot Butonu -->
-<button onclick="toggleChatbot(true)" class="fixed bottom-5 right-5 z-40 sm:hidden w-14 h-14 rounded-full silver-btn flex items-center justify-center shadow-2xl" aria-label="Şartname Asistanı">
+<button onclick="toggleChatbot(true)" class="fixed bottom-5 right-5 z-40 sm:hidden w-14 h-14 rounded-full silver-btn flex items-center justify-center shadow-2xl" aria-label="Sıkça Sorulan Sorular">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
 </button>
 
 <!-- CHATBOT MODAL -->
 <div id="chatbot-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center p-0 sm:p-4">
-<div class="absolute inset-0 bg-black/65 backdrop-blur-sm" onclick="toggleChatbot(false)"></div>
+<div class="absolute inset-0 bg-black/70" onclick="toggleChatbot(false)"></div>
 <div class="relative w-full sm:max-w-md h-[85vh] sm:h-[600px] max-h-[600px] bg-wine-950/95 border-t sm:border border-silver-300/20 sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
 <div class="flex items-center justify-between px-5 py-4 border-b border-silver-300/15 bg-wine-900/60">
 <div class="flex items-center gap-3">
@@ -938,8 +865,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
 </div>
 <div>
-<div class="font-serif text-base font-bold text-silver-100 leading-none">Şartname Asistanı</div>
-<div class="text-[10px] text-emerald-400 mt-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Çevrimiçi</div>
+<div class="font-serif text-base font-bold text-silver-100 leading-none">Sıkça Sorulan Sorular</div>
+<div class="text-[10px] text-silver-400 mt-1">Hızlı bilgi</div>
 </div>
 </div>
 <button onclick="toggleChatbot(false)" class="p-2 rounded-lg text-silver-300 hover:text-white hover:bg-wine-800/60 transition-colors" aria-label="Kapat">
@@ -949,7 +876,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
 <div class="flex justify-start">
 <div class="max-w-[82%] rounded-2xl rounded-bl-sm bg-wine-800/80 border border-silver-300/15 px-4 py-2.5 text-sm text-silver-100">
-Merhaba! Ben TAALGÇ Şartname Asistanı. Tarih, komiteler, başvuru, ücret veya veli izni hakkında soru sorabilirsin.
+Merhaba! Tarih, komiteler, başvuru, ücret, servis veya veli izni hakkında hızlı yanıtlar için soru sorabilirsin.
 </div>
 </div>
 </div>
@@ -971,7 +898,7 @@ Merhaba! Ben TAALGÇ Şartname Asistanı. Tarih, komiteler, başvuru, ücret vey
 
 <!-- VELİ İZİN BELGESİ MODAL -->
 <div id="permit-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-<div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closePermit()"></div>
+<div class="absolute inset-0 bg-black/70" onclick="closePermit()"></div>
 <div class="relative w-full max-w-3xl my-6">
 <div class="flex items-center justify-between gap-2 mb-3">
 <button onclick="window.print()" class="silver-btn px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
@@ -1155,7 +1082,7 @@ if (has('yemek', 'sertifika', 'ödül', 'odul', 'ikram')) {
 return 'Tüm katılımcılara katılım sertifikası verilir; öğle aralarında ikram sağlanacaktır.';
 }
 if (has('merhaba', 'selam', 'hey', 'günaydın', 'gunaydin')) {
-return 'Merhaba! Ben TAALGÇ Şartname Asistanı. Tarih, komiteler, başvuru veya izinler hakkında soru sorabilirsin.';
+return 'Merhaba! Tarih, komiteler, başvuru, ücret, servis veya izinler hakkında hızlı yanıtlar için soru sorabilirsin.';
 }
 return 'Bunu tam anlayamadım. Tarih, konum, komiteler, başvuru, ücret veya veli izni hakkında sorabilirsin.';
 }
