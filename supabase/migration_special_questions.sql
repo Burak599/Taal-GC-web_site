@@ -12,7 +12,7 @@ alter table public.applications
 alter table public.applications drop constraint if exists applications_application_type_check;
 alter table public.applications
   add constraint applications_application_type_check
-  check (application_type in ('basin','komite_baskan_vekil','delegasyon_admin','gozlemci','delege'));
+  check (application_type in ('basin','komite_baskan_vekil','delegasyon_admin','gozlemci','delege','kriz','genel_kurul'));
 
 -- 3) anon yetkileri: yalnızca form alanlarına insert
 revoke insert on public.applications from anon;

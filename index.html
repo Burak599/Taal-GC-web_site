@@ -532,6 +532,26 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <p class="text-xs text-silver-300/75 leading-relaxed flex-1 mb-4">Bir komitede temsil sorumluluğu üstlen. 3 komite tercihini sırala.</p>
 <button onclick="startApplication('delege')" class="silver-btn w-full py-2.5 rounded-xl text-sm font-medium">Başvur</button>
 </div>
+<div class="glass-card rounded-2xl p-5 flex flex-col">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-9 h-9 rounded-lg bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-4 h-4 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100">Kriz</h3>
+</div>
+<p class="text-xs text-silver-300/75 leading-relaxed flex-1 mb-4">Ani gelişen kriz senaryolarında hızlı karar alma ve müzakere sürecine katıl.</p>
+<button onclick="startApplication('kriz')" class="wine-btn w-full py-2.5 rounded-xl text-sm font-medium">Başvur</button>
+</div>
+<div class="glass-card rounded-2xl p-5 flex flex-col">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-9 h-9 rounded-lg bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
+<svg class="w-4 h-4 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+</div>
+<h3 class="font-serif text-lg font-bold text-silver-100">Genel Kurul</h3>
+</div>
+<p class="text-xs text-silver-300/75 leading-relaxed flex-1 mb-4">Genel Kurul oturumlarında temsil, tartışma ve karar süreçlerine katıl.</p>
+<button onclick="startApplication('genel_kurul')" class="wine-btn w-full py-2.5 rounded-xl text-sm font-medium">Başvur</button>
+</div>
 </div>
 
 <form id="application-form" onsubmit="handleApplication(event)" novalidate class="glass-card rounded-3xl p-6 sm:p-9 space-y-5">
@@ -791,11 +811,13 @@ komite_baskan_vekil: 'Komite Başkan Vekili',
 delegasyon_admin: 'Delegasyon Admin',
 gozlemci: 'Gözlemci',
 delege: 'Delege',
+kriz: 'Kriz',
+genel_kurul: 'Genel Kurul',
 };
 
 function needsSpecialQuestions() {
 const role = document.getElementById('application_type')?.value || '';
-return role === 'delege';
+return role === 'kriz' || role === 'genel_kurul';
 }
 
 function updateSpecialQuestions() {
@@ -894,8 +916,8 @@ return 'Etkinlik Torbalı Atatürk Anadolu Lisesi kampüsünde, Torbalı / İzmi
 if (has('komite', 'komiteler', 'komisyon')) {
 return 'Yedi komitemiz var: Eğitim, Sağlık, Kültür ve Turizm, İçişleri, Ekonomi, Enerji ve Tabii Kaynaklar, Kriz TBMM. Delege başvurusunda bu komitelerden 3 tercihini sıralı seçersin.';
 }
-if (has('dal', 'rol', 'gözlemci', 'gozlemci', 'basın', 'basin', 'delegasyon', 'başkan vekili', 'baskan vekili', 'delege')) {
-return 'Başvuru dalları: Basın, Komite Başkan Vekili, Delegasyon Admin, Gözlemci ve Delege. Delege seçersen ayrıca 3 komite tercihi belirlersin.';
+if (has('dal', 'rol', 'gözlemci', 'gozlemci', 'basın', 'basin', 'delegasyon', 'başkan vekili', 'baskan vekili', 'delege', 'kriz', 'genel kurul')) {
+return 'Başvuru dalları: Basın, Komite Başkan Vekili, Delegasyon Admin, Gözlemci, Delege, Kriz ve Genel Kurul. Delege seçersen ayrıca 3 komite tercihi belirlersin.';
 }
 if (has('izin', 'veli', 'belge', 'dilekçe', 'dilekce')) {
 return 'Veli izin belgesini "Kurallar & İzinler" bölümünden açıp yazdırabilir veya PDF olarak kaydedebilirsin.';
@@ -998,7 +1020,7 @@ if (data.application_type === 'delege') {
 if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen 3 komite tercihini de seçin.';
 if (new Set([data.committee_1, data.committee_2, data.committee_3]).size !== 3) return 'Komite tercihleri birbirinden farklı olmalı.';
 }
-if (data.application_type === 'delege') {
+if (data.application_type === 'kriz' || data.application_type === 'genel_kurul') {
 if (!data.answer_1 || data.answer_1.length < 20) return 'Lütfen 1. soruyu yanıtlayın (en az 20 karakter).';
 if (!data.answer_2 || data.answer_2.length < 20) return 'Lütfen 2. soruyu yanıtlayın (en az 20 karakter).';
 }

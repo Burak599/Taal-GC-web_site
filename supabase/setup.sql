@@ -10,7 +10,7 @@ create table if not exists public.applications (
   grade text not null,
   phone text not null,
   email text not null,
-  application_type text not null check (application_type in ('basin','komite_baskan_vekil','delegasyon_admin','gozlemci','delege')),
+  application_type text not null check (application_type in ('basin','komite_baskan_vekil','delegasyon_admin','gozlemci','delege','kriz','genel_kurul')),
   committee_1 text check (committee_1 is null or committee_1 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
   committee_2 text check (committee_2 is null or committee_2 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
   committee_3 text check (committee_3 is null or committee_3 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
