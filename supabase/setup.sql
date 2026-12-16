@@ -10,10 +10,12 @@ create table if not exists public.applications (
   grade text not null,
   phone text not null,
   email text not null,
-  application_type text not null check (application_type in ('basin','chair_board','komite_baskan_vekil','delegasyon_admin','gozlemci','delege')),
+  application_type text not null check (application_type in ('basin','komite_baskan_vekil','delegasyon_admin','gozlemci','delege')),
   committee_1 text check (committee_1 is null or committee_1 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
   committee_2 text check (committee_2 is null or committee_2 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
   committee_3 text check (committee_3 is null or committee_3 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm')),
+  answer_1 text,
+  answer_2 text,
   motivation text,
   parent_consent boolean not null default false,
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected', 'waitlist')),
@@ -47,7 +49,7 @@ revoke all on public.applications from anon;
 
 -- Yalnızca form alanlarına INSERT ver.
 -- status / id / created_at istemci tarafından yazılamaz; status daima varsayılan ('pending') kalır.
-grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, motivation, parent_consent)
+grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, motivation, parent_consent)
   on public.applications to anon;
 
 -- Başvuruları Supabase Table Editor'dan görüntüleyin.
