@@ -795,13 +795,7 @@ delege: 'Delege',
 
 function needsSpecialQuestions() {
 const role = document.getElementById('application_type')?.value || '';
-if (role === 'komite_baskan_vekil' || role === 'delegasyon_admin') return true;
-if (role === 'delege') {
-const picks = ['committee_1', 'committee_2', 'committee_3']
-.map(id => document.getElementById(id)?.value || '');
-return picks.includes('kriz_tbmm');
-}
-return false;
+return role === 'delege';
 }
 
 function updateSpecialQuestions() {
@@ -835,10 +829,7 @@ const form = document.getElementById('application-form');
 if (form) setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 
-['committee_1', 'committee_2', 'committee_3'].forEach(id => {
-const el = document.getElementById(id);
-if (el) el.addEventListener('change', updateSpecialQuestions);
-});
+
 
 document.addEventListener('click', e => {
 const link = e.target.closest('a[href^="#"]');
@@ -1007,8 +998,7 @@ if (data.application_type === 'delege') {
 if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen 3 komite tercihini de seçin.';
 if (new Set([data.committee_1, data.committee_2, data.committee_3]).size !== 3) return 'Komite tercihleri birbirinden farklı olmalı.';
 }
-if (data.application_type === 'komite_baskan_vekil' || data.application_type === 'delegasyon_admin'
-|| (data.application_type === 'delege' && [data.committee_1, data.committee_2, data.committee_3].includes('kriz_tbmm'))) {
+if (data.application_type === 'delege') {
 if (!data.answer_1 || data.answer_1.length < 20) return 'Lütfen 1. soruyu yanıtlayın (en az 20 karakter).';
 if (!data.answer_2 || data.answer_2.length < 20) return 'Lütfen 2. soruyu yanıtlayın (en az 20 karakter).';
 }
