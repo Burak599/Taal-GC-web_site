@@ -214,24 +214,6 @@ font-family: 'Inter', sans-serif !important;
 letter-spacing: -0.02em;
 }
 
-/* Yazdırma Stili (Veli İzin Belgesi Modalı için) */
-@media print {
-body * {
-visibility: hidden;
-}
-#printable-permit, #printable-permit * {
-visibility: visible;
-color: #000 !important;
-background: #fff !important;
-}
-#printable-permit {
-position: fixed;
-left: 0;
-top: 0;
-width: 100%;
-padding: 2rem;
-}
-}
 </style>
 </head>
 <body class="antialiased selection:bg-dustyrose-600 selection:text-white">
@@ -404,17 +386,12 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Resmi dil Türkçedir; belirtilen komitelerde oturum dili İngilizce olabilir.</span></li>
 <li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Oturum sırasında telefonlar sessize alınmalıdır.</span></li>
 <li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Etkinlik kimlik kartı her zaman görünür şekilde taşınmalıdır.</span></li>
-<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Veli izin belgesi olmadan katılım gerçekleştirilemez.</span></li>
+<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Veli izni olmadan katılım gerçekleştirilemez.</span></li>
 <li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-dustyrose-400 shrink-0"></span><span>Okul yönetimi ve organizasyon komitesinin talimatlarına uyulmalıdır.</span></li>
 </ul>
 </div>
 
 <div class="lg:col-span-2 flex flex-col gap-4">
-<div class="glass-card rounded-2xl p-6">
-<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Veli İzin Belgesi</h3>
-<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Belgeyi görüntüle, yazdır veya PDF olarak kaydet. Islak imzalı nüsha kayıt sırasında teslim edilmelidir.</p>
-<button onclick="openPermit()" class="silver-btn w-full py-3 rounded-xl text-sm">İzin Belgesini Aç</button>
-</div>
 <div class="glass-card rounded-2xl p-6">
 <div class="w-11 h-11 rounded-xl bg-wine-900/50 border border-silver-300/20 flex items-center justify-center mb-3">
 <svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16V6a2 2 0 012-2h12a2 2 0 012 2v10M4 16h16M7 16v2.5A1.5 1.5 0 018.5 20h0A1.5 1.5 0 0110 18.5V16m7 0v2.5a1.5 1.5 0 001.5 1.5h0a1.5 1.5 0 001.5-1.5V16M6 10h12"/></svg>
@@ -645,7 +622,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 <label class="flex items-start gap-3 text-sm text-silver-300/80 cursor-pointer">
 <input type="checkbox" id="parent_consent" name="parent_consent" required class="mt-1 w-4 h-4 rounded bg-wine-950 border-silver-300/30 text-dustyrose-600 focus:ring-0">
-<span>Şartname ve katılım kurallarını okudum, kabul ediyorum. Veli izin belgesini teslim edeceğimi onaylıyorum.</span>
+<span>Şartname ve katılım kurallarını okudum, kabul ediyorum. Veli iznini aldığımı onaylıyorum.</span>
 </label>
 <div id="form-error" class="hidden rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200" role="alert"></div>
 <button type="submit" id="submit-btn" class="silver-btn w-full py-3.5 rounded-xl text-sm tracking-wide disabled:opacity-60 disabled:cursor-not-allowed">Başvuruyu Gönder</button>
@@ -679,50 +656,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 </footer>
 
-<!-- VELİ İZİN BELGESİ MODAL -->
-<div id="permit-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-<div class="absolute inset-0 bg-black/70" onclick="closePermit()"></div>
-<div class="relative w-full max-w-3xl my-6">
-<div class="flex items-center justify-between gap-2 mb-3">
-<button onclick="window.print()" class="silver-btn px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
-Yazdır / PDF
-</button>
-<button onclick="closePermit()" class="wine-btn px-4 py-2.5 rounded-xl text-sm font-medium">Kapat</button>
-</div>
-<div id="printable-permit" class="bg-white text-black rounded-2xl p-8 sm:p-10 shadow-2xl">
-<div class="text-center border-b-2 border-black pb-4 mb-6">
-<div class="text-xs tracking-widest uppercase mb-1">T.C. Millî Eğitim Bakanlığı</div>
-<div class="text-lg font-bold">TORBALI ATATÜRK ANADOLU LİSESİ</div>
-<div class="text-sm mt-1">I. Gençlik Çalıştayı — 23-24-25 Ocak 2027</div>
-</div>
-<h1 class="text-center text-xl font-bold tracking-wide mb-8">VELİ İZİN BELGESİ</h1>
-<p class="text-sm leading-relaxed mb-6">
-Torbalı Atatürk Anadolu Lisesi tarafından 23-24-25 Ocak 2027 tarihlerinde düzenlenecek olan I. Gençlik Çalıştayı'na,
-aşağıda bilgileri yer alan velisi bulunduğum öğrencimin katılmasına izin veriyorum. Etkinlik süresince okul yönetimi
-ve organizasyon komitesinin belirlediği kurallara uyulacağını beyan ederim.
-</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm mb-8">
-<div class="space-y-4">
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Öğrencinin Adı Soyadı:</span></div>
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Sınıfı / Şubesi:</span></div>
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Okul Numarası:</span></div>
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Telefon:</span></div>
-</div>
-<div class="space-y-4">
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Veli Adı Soyadı:</span></div>
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Veli Telefonu:</span></div>
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">Tarih:</span></div>
-<div class="border-b border-black/50 pb-1"><span class="text-black/60">İmza:</span></div>
-</div>
-</div>
-<p class="text-[11px] leading-relaxed text-black/70 border-t border-black/20 pt-4">
-Bu belge, öğrencinin etkinliğe katılımı ve etkinlik süresince ortaya çıkabilecek acil durumlarda gerekli
-müdahalelerin yapılabilmesi için düzenlenmiştir. Islak imzalı nüsha kayıt sırasında teslim edilecektir.
-</p>
-</div>
-</div>
-</div>
+
 
 <!-- ETKİLEŞİM SCRIPT'İ -->
 <script>
@@ -834,16 +768,6 @@ showSection(id);
 });
 
 showSection('anasayfa');
-
-// ---- Veli izin belgesi modalı ----
-function openPermit() {
-const modal = document.getElementById('permit-modal');
-if (modal) modal.classList.remove('hidden');
-}
-function closePermit() {
-const modal = document.getElementById('permit-modal');
-if (modal) modal.classList.add('hidden');
-}
 
 // ---- Supabase istemcisi ----
 let supabaseClient = null;
@@ -989,12 +913,6 @@ submitBtn.textContent = 'Başvuruyu Gönder';
 }
 }
 
-// ---- ESC ile modalları kapat ----
-document.addEventListener('keydown', e => {
-if (e.key === 'Escape') {
-closePermit();
-}
-});
 </script>
 
 </body>
