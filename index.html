@@ -5,51 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TAALGÇ | Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı</title>
 <link rel="icon" type="image/jpeg" href="logo.jpeg">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-theme: {
-extend: {
-fontFamily: {
-sans: ['Inter', 'sans-serif'],
-serif: ['Cormorant Garamond', 'serif'],
-},
-colors: {
-wine: {
-950: '#1a0714',
-900: '#240a1d',
-850: '#2b0918',
-800: '#3d0c22',
-700: '#4a0e2e',
-600: '#591130',
-},
-plum: {
-900: '#2b0f26',
-800: '#3b1332',
-700: '#4d193d',
-},
-dustyrose: {
-700: '#702945',
-600: '#8a3b58',
-400: '#b86b88',
-},
-silver: {
-100: '#f3eff2',
-200: '#e2d9df',
-300: '#d8dce3',
-400: '#9aa1ad',
-500: '#7a8290',
-}
-},
-}
-}
-}
-</script>
 <style>
 /* Derin Saten & Bulanık Işıklı Arka Plan Atmosferi */
 body {
@@ -686,11 +645,33 @@ siteHeader.classList.toggle('shadow-[0_8px_30px_rgba(0,0,0,0.35)]', window.scrol
 // ---- Tek Bölüm Görünümü (sekmeli geçiş) ----
 const SECTION_IDS = ['anasayfa', 'hakkinda', 'basvuru-form', 'kurallar', 'iletisim'];
 
+function restoreApplicationForm() {
+const success = document.getElementById('form-success');
+const form = document.getElementById('application-form');
+if (!success || !form || success.classList.contains('hidden')) {
+return;
+}
+success.classList.add('hidden');
+form.classList.remove('hidden');
+clearFormError();
+const typeInput = document.getElementById('application_type');
+if (typeInput) typeInput.value = '';
+const label = document.getElementById('selected-role-label');
+if (label) label.textContent = 'Seçilmedi';
+const db = document.getElementById('delegate-block');
+if (db) db.classList.add('hidden');
+const bb = document.getElementById('basin-block');
+if (bb) bb.classList.add('hidden');
+const sq = document.getElementById('special-questions');
+if (sq) sq.classList.add('hidden');
+}
+
 function showSection(id) {
 if (!SECTION_IDS.includes(id)) id = 'anasayfa';
 document.querySelectorAll('section[id]').forEach(section => {
 section.classList.toggle('hidden', section.id !== id);
 });
+if (id === 'basvuru-form') restoreApplicationForm();
 const menu = document.getElementById('mobile-menu');
 if (menu) menu.classList.add('hidden');
 window.scrollTo({ top: 0, behavior: 'auto' });
@@ -792,22 +773,6 @@ showSection(id);
 
 showSection('anasayfa');
 
-// ---- Supabase istemcisi ----
-let supabaseClient = null;
-(function initSupabase() {
-const url = window.SUPABASE_URL;
-const key = window.SUPABASE_ANON_KEY;
-if (!url || !key || url.includes('YOUR_') || key.includes('YOUR_')) {
-console.warn('Supabase yapılandırması eksik. config.js dosyasındaki değerleri doldurun.');
-return;
-}
-try {
-supabaseClient = window.supabase.createClient(url, key);
-} catch (err) {
-console.error('Supabase başlatılamadı:', err);
-}
-})();
-
 function showFormError(message) {
 const box = document.getElementById('form-error');
 if (!box) return;
@@ -899,26 +864,26 @@ showFormError(validationError);
 return;
 }
 
-if (!supabaseClient) {
-showFormError('Başvuru sistemi şu an yapılandırılmamış. Lütfen site yöneticisiyle iletişime geçin.');
-return;
-}
-
 form.dataset.submitting = 'true';
 if (submitBtn) {
 submitBtn.disabled = true;
 submitBtn.textContent = 'Gönderiliyor...';
 }
 
+let timer;
 try {
-const { error } = await supabaseClient.from('applications').insert(data);
-if (error) {
-if (error.code === '23505') {
-showFormError('Bu e-posta adresiyle zaten bir başvuru yapılmış.');
-} else {
-console.error('Başvuru hatası:', error);
-showFormError('Başvuru gönderilemedi. Lütfen tekrar deneyin.');
-}
+const controller = new AbortController();
+timer = setTimeout(() => controller.abort(), 15000);
+const resp = await fetch('/api/apply', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(data),
+signal: controller.signal,
+});
+clearTimeout(timer);
+const result = await resp.json().catch(() => ({}));
+if (!resp.ok) {
+showFormError(result.error || 'Başvuru gönderilemedi. Lütfen tekrar deneyin.');
 return;
 }
 
@@ -929,9 +894,14 @@ success.classList.remove('hidden');
 success.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 } catch (err) {
-console.error('Bağlantı hatası:', err);
+console.error('Başvuru hatası:', err);
+if (err && err.name === 'AbortError') {
+showFormError('İstek zaman aşımına uğradı. Lütfen tekrar deneyin.');
+} else {
 showFormError('Bağlantı hatası. İnternetinizi kontrol edip tekrar deneyin.');
+}
 } finally {
+if (timer) clearTimeout(timer);
 form.dataset.submitting = 'false';
 if (submitBtn) {
 submitBtn.disabled = false;
