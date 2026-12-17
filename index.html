@@ -263,7 +263,6 @@ padding: 2rem;
 
 <!-- Sağ Aksiyon Butonları -->
 <div class="hidden sm:flex items-center gap-3">
-<button onclick="toggleChatbot(true)" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-medium">Rehber</button>
 <a href="#basvuru-form" class="silver-btn px-5 py-2.5 rounded-xl text-sm tracking-wide">
 Başvuru Yap
 </a>
@@ -286,9 +285,6 @@ Başvuru Yap
 <a href="#kurallar" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Kurallar & İzinler</a>
 <a href="#iletisim" class="block px-4 py-2.5 rounded-xl text-silver-100 hover:bg-wine-800/50">Yönetim & İletişim</a>
 <div class="pt-3 flex flex-col gap-2.5">
-<button onclick="toggleChatbot(true); document.getElementById('mobile-menu').classList.add('hidden')" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">
-Bilgi Rehberi
-</button>
 <a href="#basvuru-form" class="silver-btn w-full py-3 rounded-xl text-center text-sm">
 Hemen Başvuru Yap
 </a>
@@ -418,11 +414,6 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Veli İzin Belgesi</h3>
 <p class="text-sm text-silver-300/80 leading-relaxed mb-4">Belgeyi görüntüle, yazdır veya PDF olarak kaydet. Islak imzalı nüsha kayıt sırasında teslim edilmelidir.</p>
 <button onclick="openPermit()" class="silver-btn w-full py-3 rounded-xl text-sm">İzin Belgesini Aç</button>
-</div>
-<div class="glass-card rounded-2xl p-6">
-<h3 class="font-serif text-lg font-bold text-silver-100 mb-2">Sorun mu var?</h3>
-<p class="text-sm text-silver-300/80 leading-relaxed mb-4">Şartname, kurallar, servis ve izinlerle ilgili kısa yanıtlar için Rehber'e göz at.</p>
-<button onclick="toggleChatbot(true)" class="wine-btn w-full py-3 rounded-xl text-sm font-medium">Bilgi Rehberi</button>
 </div>
 <div class="glass-card rounded-2xl p-6">
 <div class="w-11 h-11 rounded-xl bg-wine-900/50 border border-silver-300/20 flex items-center justify-center mb-3">
@@ -688,52 +679,6 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 </footer>
 
-<!-- Floating Chatbot Butonu -->
-<button onclick="toggleChatbot(true)" class="fixed bottom-5 right-5 z-40 sm:hidden w-14 h-14 rounded-full silver-btn flex items-center justify-center shadow-2xl" aria-label="Bilgi Rehberi">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
-</button>
-
-<!-- CHATBOT MODAL -->
-<div id="chatbot-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center p-0 sm:p-4">
-<div class="absolute inset-0 bg-black/70" onclick="toggleChatbot(false)"></div>
-<div class="relative w-full sm:max-w-md h-[85vh] sm:h-[600px] max-h-[600px] bg-wine-950/95 border-t sm:border border-silver-300/20 sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-<div class="flex items-center justify-between px-5 py-4 border-b border-silver-300/15 bg-wine-900/60">
-<div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-lg bg-wine-800/80 border border-silver-300/20 flex items-center justify-center">
-<svg class="w-5 h-5 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6V5a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H9l-4 4z"/></svg>
-</div>
-<div>
-<div class="font-serif text-base font-bold text-silver-100 leading-none">Bilgi Rehberi</div>
-<div class="text-[10px] text-silver-400 mt-1">Kısa yanıtlar</div>
-</div>
-</div>
-<button onclick="toggleChatbot(false)" class="p-2 rounded-lg text-silver-300 hover:text-white hover:bg-wine-800/60 transition-colors" aria-label="Kapat">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
-</button>
-</div>
-<div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-<div class="flex justify-start">
-<div class="max-w-[82%] rounded-2xl rounded-bl-sm bg-wine-800/80 border border-silver-300/15 px-4 py-2.5 text-sm text-silver-100">
-Merhaba! Tarih, komiteler, başvuru, ücret, servis veya veli izni hakkında hızlı yanıtlar için soru sorabilirsin.
-</div>
-</div>
-</div>
-<div class="px-4 pb-2 flex flex-wrap gap-2">
-<button onclick="quickAsk('Tarih ne zaman?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Tarih</button>
-<button onclick="quickAsk('Komiteler neler?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Komiteler</button>
-<button onclick="quickAsk('Nasıl başvururum?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Başvuru</button>
-<button onclick="quickAsk('Veli izni gerekiyor mu?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Veli İzni</button>
-<button onclick="quickAsk('Servis var mı?')" class="text-[11px] px-3 py-1.5 rounded-full wine-btn">Servis</button>
-</div>
-<div class="p-4 border-t border-silver-300/15 bg-wine-900/40 flex items-center gap-2">
-<input id="chat-input" type="text" placeholder="Sorunu yaz..." class="wine-input flex-1 rounded-xl px-4 py-2.5 text-sm">
-<button onclick="sendChat()" class="silver-btn w-11 h-11 rounded-xl flex items-center justify-center shrink-0" aria-label="Gönder">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
-</button>
-</div>
-</div>
-</div>
-
 <!-- VELİ İZİN BELGESİ MODAL -->
 <div id="permit-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
 <div class="absolute inset-0 bg-black/70" onclick="closePermit()"></div>
@@ -889,107 +834,6 @@ showSection(id);
 });
 
 showSection('anasayfa');
-
-// ---- Chatbot ----
-function toggleChatbot(open) {
-const modal = document.getElementById('chatbot-modal');
-if (!modal) return;
-if (open === undefined) {
-modal.classList.toggle('hidden');
-} else if (open) {
-modal.classList.remove('hidden');
-const input = document.getElementById('chat-input');
-if (input) setTimeout(() => input.focus(), 50);
-} else {
-modal.classList.add('hidden');
-}
-}
-
-function escapeHtml(str) {
-return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function appendMessage(text, who) {
-const box = document.getElementById('chat-messages');
-if (!box) return;
-const wrapper = document.createElement('div');
-if (who === 'user') {
-wrapper.className = 'flex justify-end';
-wrapper.innerHTML = '<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-dustyrose-700/75 px-4 py-2.5 text-sm text-white">' + escapeHtml(text) + '</div>';
-} else {
-wrapper.className = 'flex justify-start';
-wrapper.innerHTML = '<div class="max-w-[82%] rounded-2xl rounded-bl-sm bg-wine-800/80 border border-silver-300/15 px-4 py-2.5 text-sm text-silver-100">' + escapeHtml(text) + '</div>';
-}
-box.appendChild(wrapper);
-box.scrollTop = box.scrollHeight;
-}
-
-function getBotReply(raw) {
-const t = (raw || '').toLowerCase();
-const has = (...words) => words.some(w => t.includes(w));
-if (has('servis', 'halkapınar', 'halkapinar', 'fahrettin')) {
-return 'Halkapınar ve Fahrettin Altay noktalarından etkinliğe tamamen ücretsiz servis kaldırılacaktır.';
-}
-if (has('ücret', 'ucret', 'para', 'fiyat', 'ücretsiz', 'ucretsiz')) {
-return 'I. Gençlik Çalıştayı katılımı ücretsizdir. Yalnızca ulaşım ve konaklama katılımcıya aittir.';
-}
-if (has('tarih', 'zaman', 'ne zaman', 'gün', 'gun')) {
-return 'Çalıştay 23-24-25 Ocak 2027 tarihlerinde, üç gün boyunca yapılacaktır.';
-}
-if (has('yer', 'konum', 'nerede', 'adres', 'ulaşım', 'ulasim')) {
-return 'Etkinlik Torbalı Atatürk Anadolu Lisesi kampüsünde, Torbalı / İzmir\'de gerçekleşecektir.';
-}
-if (has('komite', 'komiteler', 'komisyon', 'genel kurul', 'kriz')) {
-return 'Yedi komitemiz var: Eğitim, Sağlık, Kültür ve Turizm, İçişleri, Ekonomi, Enerji ve Tabii Kaynaklar, Kriz TBMM. Ayrıca Genel Kurul da tercih listesinde yer alır. Delege başvurusunda 3 tercihini sıralı seçersin.';
-}
-if (has('dal', 'rol', 'gözlemci', 'gozlemci', 'basın', 'basin', 'delegasyon', 'başkan vekili', 'baskan vekili', 'delege')) {
-return 'Başvuru dalları: Basın, Komite Başkan Vekili, Delegasyon, Gözlemci ve Delege. Delege seçersen ayrıca 3 komite tercihi belirlersin.';
-}
-if (has('izin', 'veli', 'belge', 'dilekçe', 'dilekce')) {
-return 'Veli izin belgesini "Kurallar & İzinler" bölümünden açıp yazdırabilir veya PDF olarak kaydedebilirsin.';
-}
-if (has('başvuru', 'basvuru', 'kayıt', 'kayit', 'form', 'nasıl')) {
-return 'Başvuru için sayfanın altındaki "Başvuru" formunu doldurabilirsin. Son başvuru tarihi 10 Ocak 2027\'dir.';
-}
-if (has('kural', 'kurallar', 'disiplin')) {
-return 'Çalıştay kuralları "Kurallar & İzinler" bölümünde listelenmiştir. Temel ilke karşılıklı saygı ve akademik dürüstlüktür.';
-}
-if (has('kıyafet', 'kiyafet', 'kod', 'dress')) {
-return 'Resmi açılış ve kapanışta koyu renk takım/elbise; komite oturumlarında smart-casual kıyafet beklenir.';
-}
-if (has('yemek', 'sertifika', 'ödül', 'odul', 'ikram')) {
-return 'Tüm katılımcılara katılım sertifikası verilir; öğle aralarında ikram sağlanacaktır.';
-}
-if (has('merhaba', 'selam', 'hey', 'günaydın', 'gunaydin')) {
-return 'Merhaba! Tarih, komiteler, başvuru, ücret, servis veya izinler hakkında hızlı yanıtlar için soru sorabilirsin.';
-}
-return 'Bunu tam anlayamadım. Tarih, konum, komiteler, başvuru, ücret veya veli izni hakkında sorabilirsin.';
-}
-
-function sendChat() {
-const input = document.getElementById('chat-input');
-if (!input) return;
-const value = input.value.trim();
-if (!value) return;
-appendMessage(value, 'user');
-input.value = '';
-setTimeout(() => appendMessage(getBotReply(value), 'bot'), 350);
-}
-
-function quickAsk(text) {
-appendMessage(text, 'user');
-setTimeout(() => appendMessage(getBotReply(text), 'bot'), 350);
-}
-
-const chatInput = document.getElementById('chat-input');
-if (chatInput) {
-chatInput.addEventListener('keydown', e => {
-if (e.key === 'Enter') {
-e.preventDefault();
-sendChat();
-}
-});
-}
 
 // ---- Veli izin belgesi modalı ----
 function openPermit() {
@@ -1148,7 +992,6 @@ submitBtn.textContent = 'Başvuruyu Gönder';
 // ---- ESC ile modalları kapat ----
 document.addEventListener('keydown', e => {
 if (e.key === 'Escape') {
-toggleChatbot(false);
 closePermit();
 }
 });
