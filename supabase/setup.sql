@@ -18,6 +18,7 @@ create table if not exists public.applications (
   answer_2 text,
   team_experience text,
   camera_brand text,
+  food_allergy text,
   motivation text,
   parent_consent boolean not null default false,
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected', 'waitlist')),
@@ -51,7 +52,7 @@ revoke all on public.applications from anon;
 
 -- Yalnızca form alanlarına INSERT ver.
 -- status / id / created_at istemci tarafından yazılamaz; status daima varsayılan ('pending') kalır.
-grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, motivation, parent_consent)
+grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, food_allergy, motivation, parent_consent)
   on public.applications to anon;
 
 -- Başvuruları Supabase Table Editor'dan görüntüleyin.

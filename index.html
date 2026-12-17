@@ -600,6 +600,11 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <p id="team_experience_help" class="text-xs text-silver-300/70 leading-relaxed">Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üyesi); yoksa "Yok" yazın.</p>
 <input type="text" id="team_experience" name="team_experience" required placeholder="Örn. TAALGÇ27 - Gözlemci ekip üyesi" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
 </div>
+<div class="space-y-2">
+<label for="food_allergy" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80">Besin Alerjiniz Var mı?</label>
+<p class="text-xs text-silver-300/70 leading-relaxed">Gluten hassasiyeti, laktoz hassasiyeti vb. varsa kısaca belirtin; yoksa "Yok" yazın.</p>
+<input type="text" id="food_allergy" name="food_allergy" required placeholder="Örn. Gluten hassasiyeti / Yok" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
+</div>
 <div id="basin-block" class="hidden space-y-2">
 <label for="camera_brand" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80">Kamera Markanız Ne?</label>
 <p class="text-xs text-silver-300/70 leading-relaxed">Basın olarak etkinlik boyunca fotoğraf çekeceksiniz.</p>
@@ -831,6 +836,7 @@ if (!data.application_type) return 'Lütfen bir başvuru dalı seçin.';
 if (!data.team_experience) return data.application_type === 'delege'
 ? 'Lütfen deneyiminizi belirtin (yoksa "Yok" yazın).'
 : 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
+if (!data.food_allergy) return 'Lütfen besin alerjinizi belirtin (yoksa "Yok" yazın).';
 if (data.application_type === 'delege') {
 if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen 3 komite tercihini de seçin.';
 if (new Set([data.committee_1, data.committee_2, data.committee_3]).size !== 3) return 'Komite tercihleri birbirinden farklı olmalı.';
@@ -881,6 +887,7 @@ committee_3: isDelegate ? (document.getElementById('committee_3')?.value || null
 answer_1: needsSpecial ? ((document.getElementById('answer_1')?.value || '').trim() || null) : null,
 answer_2: needsSpecial ? ((document.getElementById('answer_2')?.value || '').trim() || null) : null,
 team_experience: (document.getElementById('team_experience')?.value || '').trim() || null,
+food_allergy: (document.getElementById('food_allergy')?.value || '').trim() || null,
 camera_brand: isBasin ? ((document.getElementById('camera_brand')?.value || '').trim() || null) : null,
 motivation: (document.getElementById('motivation')?.value || '').trim() || null,
 parent_consent: !!document.getElementById('parent_consent')?.checked,

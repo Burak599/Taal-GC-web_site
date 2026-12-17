@@ -23,5 +23,5 @@ revoke insert on public.applications from anon;
 
 -- 3) Yalnızca form alanlarına INSERT ver.
 --    status / id / created_at istemci tarafından yazılamaz; status daima 'pending' kalır.
-grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, motivation, parent_consent)
+grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, food_allergy, motivation, parent_consent)
   on public.applications to anon;
