@@ -1,6 +1,7 @@
 -- TAALGÇ - Başvuru güncellemeleri (idempotent)
 -- Supabase Dashboard -> SQL Editor'de çalıştırın.
--- Kolonlar: koşullu soru cevapları + ekip deneyimi + kamera markası.
+-- Kolonlar: koşullu soru cevapları + ekip deneyimi + kamera markası + besin alerjisi.
+-- Ayrıca eski, kullanılmayan committee kolonunu kaldırır.
 -- Not: Mevcut satırlarda application_type 'chair_board'/'kriz'/'genel_kurul' ise
 -- kısıt eklenirken hata alınır; önce bu satırları güncelleyin.
 
@@ -36,3 +37,7 @@ alter table public.applications
 revoke insert on public.applications from anon;
 grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, food_allergy, motivation, parent_consent)
   on public.applications to anon;
+
+-- 5) Eski, kullanılmayan committee kolonunu kaldır (idempotent)
+alter table public.applications drop constraint if exists applications_committee_check;
+alter table public.applications drop column if exists committee;
