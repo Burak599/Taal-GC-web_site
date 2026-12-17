@@ -507,7 +507,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <div class="w-9 h-9 rounded-lg bg-wine-900/70 border border-silver-300/20 flex items-center justify-center">
 <svg class="w-4 h-4 text-silver-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 8h2m-1-1v2M4 5h2M5 4v2"/></svg>
 </div>
-<h3 class="font-serif text-lg font-bold text-silver-100">Delegasyon Admin</h3>
+<h3 class="font-serif text-lg font-bold text-silver-100">Delegasyon</h3>
 </div>
 <p class="text-xs text-silver-300/75 leading-relaxed flex-1 mb-4">Delegasyon kayıt, düzen ve koordinasyonunu yürüt.</p>
 <button onclick="startApplication('delegasyon_admin')" class="wine-btn w-full py-2.5 rounded-xl text-sm font-medium">Başvur</button>
@@ -814,7 +814,7 @@ window.scrollTo({ top: 0, behavior: 'auto' });
 const ROLE_LABELS = {
 basin: 'Basın',
 komite_baskan_vekil: 'Komite Başkan Vekili',
-delegasyon_admin: 'Delegasyon Admin',
+delegasyon_admin: 'Delegasyon',
 gozlemci: 'Gözlemci',
 delege: 'Delege',
 };
@@ -942,7 +942,7 @@ if (has('komite', 'komiteler', 'komisyon', 'genel kurul', 'kriz')) {
 return 'Yedi komitemiz var: Eğitim, Sağlık, Kültür ve Turizm, İçişleri, Ekonomi, Enerji ve Tabii Kaynaklar, Kriz TBMM. Ayrıca Genel Kurul da tercih listesinde yer alır. Delege başvurusunda 3 tercihini sıralı seçersin.';
 }
 if (has('dal', 'rol', 'gözlemci', 'gozlemci', 'basın', 'basin', 'delegasyon', 'başkan vekili', 'baskan vekili', 'delege')) {
-return 'Başvuru dalları: Basın, Komite Başkan Vekili, Delegasyon Admin, Gözlemci ve Delege. Delege seçersen ayrıca 3 komite tercihi belirlersin.';
+return 'Başvuru dalları: Basın, Komite Başkan Vekili, Delegasyon, Gözlemci ve Delege. Delege seçersen ayrıca 3 komite tercihi belirlersin.';
 }
 if (has('izin', 'veli', 'belge', 'dilekçe', 'dilekce')) {
 return 'Veli izin belgesini "Kurallar & İzinler" bölümünden açıp yazdırabilir veya PDF olarak kaydedebilirsin.';
