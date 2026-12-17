@@ -596,8 +596,8 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 </div>
 <div class="space-y-2">
-<label for="team_experience" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80">Organizasyon Ekip Üyesi Deneyiminiz Var mı?</label>
-<p class="text-xs text-silver-300/70 leading-relaxed">Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üyesi); yoksa "Yok" yazın.</p>
+<label for="team_experience" id="team_experience_label" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80">Organizasyon Ekip Üyesi Deneyiminiz Var mı?</label>
+<p id="team_experience_help" class="text-xs text-silver-300/70 leading-relaxed">Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üyesi); yoksa "Yok" yazın.</p>
 <input type="text" id="team_experience" name="team_experience" required placeholder="Örn. TAALGÇ27 - Gözlemci ekip üyesi" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
 </div>
 <div id="basin-block" class="hidden space-y-2">
@@ -732,6 +732,23 @@ if (brand) brand.value = '';
 }
 }
 
+function updateExperienceField() {
+const role = document.getElementById('application_type')?.value || '';
+const label = document.getElementById('team_experience_label');
+const help = document.getElementById('team_experience_help');
+const input = document.getElementById('team_experience');
+if (!label || !help || !input) return;
+if (role === 'delege') {
+label.textContent = 'Deneyiminiz Var mı?';
+help.textContent = 'Varsa kısaca belirtin; yoksa "Yok" yazın.';
+input.placeholder = 'Deneyiminizi kısaca yazın';
+} else {
+label.textContent = 'Organizasyon Ekip Üyesi Deneyiminiz Var mı?';
+help.textContent = 'Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üyesi); yoksa "Yok" yazın.';
+input.placeholder = 'Örn. TAALGÇ27 - Gözlemci ekip üyesi';
+}
+}
+
 function startApplication(role, committee) {
 if (!ROLE_LABELS[role]) role = 'delege';
 showSection('basvuru-form');
@@ -747,6 +764,7 @@ if (first) first.value = committee;
 }
 updateSpecialQuestions();
 updateBasinField();
+updateExperienceField();
 const form = document.getElementById('application-form');
 if (form) setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
@@ -810,7 +828,9 @@ if (!data.grade) return 'Lütfen sınıfınızı girin.';
 if (normalizePhone(data.phone).length < 10) return 'Lütfen geçerli bir telefon numarası girin.';
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return 'Lütfen geçerli bir e-posta adresi girin.';
 if (!data.application_type) return 'Lütfen bir başvuru dalı seçin.';
-if (!data.team_experience) return 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
+if (!data.team_experience) return data.application_type === 'delege'
+? 'Lütfen deneyiminizi belirtin (yoksa "Yok" yazın).'
+: 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
 if (data.application_type === 'delege') {
 if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen 3 komite tercihini de seçin.';
 if (new Set([data.committee_1, data.committee_2, data.committee_3]).size !== 3) return 'Komite tercihleri birbirinden farklı olmalı.';
