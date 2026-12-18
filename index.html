@@ -646,18 +646,16 @@ siteHeader.classList.toggle('shadow-[0_8px_30px_rgba(0,0,0,0.35)]', window.scrol
 // ---- Tek Bölüm Görünümü (sekmeli geçiş) ----
 const SECTION_IDS = ['anasayfa', 'hakkinda', 'basvuru-form', 'kurallar', 'iletisim'];
 
-let lastTrackedSection = null;
-let visitSessionId = null;
+let visitTracked = false;
 
-function getVisitSessionId() {
-if (visitSessionId) return visitSessionId;
+function trackVisitOnce() {
+if (visitTracked) return;
+visitTracked = true;
 try {
-const saved = sessionStorage.getItem('taalgc_visit_sid');
-if (saved) {
-visitSessionId = saved;
-return visitSessionId;
-}
+if (localStorage.getItem('taalgc_visited')) return;
+localStorage.setItem('taalgc_visited', '1');
 } catch (e) {}
+try {
 let id = null;
 try {
 if (window.crypto && typeof window.crypto.randomUUID === 'function') {
@@ -667,24 +665,12 @@ id = window.crypto.randomUUID();
 if (!id) {
 id = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
 }
-try { sessionStorage.setItem('taalgc_visit_sid', id); } catch (e) {}
-visitSessionId = id;
-return visitSessionId;
-}
-
-function trackVisit(section) {
-if (!SECTION_IDS.includes(section) || lastTrackedSection === section) return;
-lastTrackedSection = section;
-try {
 const payload = {
-section,
-session_id: getVisitSessionId(),
+section: 'anasayfa',
+session_id: id,
 path: (window.location && window.location.pathname ? window.location.pathname.slice(0, 200) : '/') || '/',
+referrer: (document.referrer || '').slice(0, 500),
 };
-if (!trackVisit.sentReferrer) {
-payload.referrer = (document.referrer || '').slice(0, 500);
-trackVisit.sentReferrer = true;
-}
 if (navigator.sendBeacon) {
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 if (navigator.sendBeacon('/api/track', blob)) return;
@@ -725,7 +711,6 @@ document.querySelectorAll('section[id]').forEach(section => {
 section.classList.toggle('hidden', section.id !== id);
 });
 if (id === 'basvuru-form') restoreApplicationForm();
-trackVisit(id);
 const menu = document.getElementById('mobile-menu');
 if (menu) menu.classList.add('hidden');
 window.scrollTo({ top: 0, behavior: 'auto' });
@@ -826,6 +811,7 @@ showSection(id);
 });
 
 showSection('anasayfa');
+trackVisitOnce();
 
 function showFormError(message) {
 const box = document.getElementById('form-error');
