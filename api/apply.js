@@ -79,15 +79,6 @@ function validatePayload(body) {
     if (camera_brand.length > 120) return { error: 'Kamera markası çok uzun.' };
   }
 
-  let answer_1 = null, answer_2 = null;
-  if (application_type === 'delege' && [committee_1, committee_2, committee_3].some(c => c === 'kriz_tbmm' || c === 'genel_kurul')) {
-    answer_1 = s(body.answer_1);
-    answer_2 = s(body.answer_2);
-    if (answer_1.length < 20) return { error: 'Lütfen 1. soruyu yanıtlayın (en az 20 karakter).' };
-    if (answer_2.length < 20) return { error: 'Lütfen 2. soruyu yanıtlayın (en az 20 karakter).' };
-    if (answer_1.length > 3000 || answer_2.length > 3000) return { error: 'Soruların cevapları çok uzun.' };
-  }
-
   const motivationRaw = s(body.motivation);
   if (body.parent_consent !== true) return { error: 'Devam etmek için şartname ve veli izni onayını işaretlemelisiniz.' };
 
@@ -97,7 +88,7 @@ function validatePayload(body) {
       full_name, school, grade, phone, email,
       application_type,
       committee_1, committee_2, committee_3,
-      answer_1, answer_2,
+      answer_1: null, answer_2: null,
       team_experience, food_allergy, camera_brand,
       motivation: motivationRaw || null,
       parent_consent: true,

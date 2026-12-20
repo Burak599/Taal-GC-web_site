@@ -573,17 +573,6 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <label for="motivation" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Motivasyon Mektubu</label>
 <textarea id="motivation" name="motivation" rows="4" placeholder="Neden bu çalıştaya katılmak istiyorsun?" class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
 </div>
-<div id="special-questions" class="hidden space-y-4">
-<p class="text-sm text-silver-300/80 leading-relaxed">Kriz TBMM / Genel Kurul tercihi için aşağıdaki iki soruyu yanıtlaman gerekiyor.</p>
-<div>
-<label for="answer_1" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">1. Divan olarak bir konuda ortak fikre varamadınız, böyle bir durumda nasıl bir yol izlersiniz?</label>
-<textarea id="answer_1" name="answer_1" rows="4" placeholder="Yanıtını yaz..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
-</div>
-<div>
-<label for="answer_2" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">2. Bir delegenin diğer delegelere karşı saygısız veya komite içindeki durumu kötü etkileyebilecek bir davranışta olduğunu gördünüz; nasıl bir tutum izlersiniz?</label>
-<textarea id="answer_2" name="answer_2" rows="4" placeholder="Yanıtını yaz..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
-</div>
-</div>
 <label class="flex items-start gap-3 text-sm text-silver-300/80 cursor-pointer">
 <input type="checkbox" id="parent_consent" name="parent_consent" required class="mt-1 w-4 h-4 rounded bg-wine-950 border-silver-300/30 text-dustyrose-600 focus:ring-0">
 <span>Şartname ve katılım kurallarını okudum, kabul ediyorum. Veli iznini aldığımı onaylıyorum.</span>
@@ -701,8 +690,6 @@ const db = document.getElementById('delegate-block');
 if (db) db.classList.add('hidden');
 const bb = document.getElementById('basin-block');
 if (bb) bb.classList.add('hidden');
-const sq = document.getElementById('special-questions');
-if (sq) sq.classList.add('hidden');
 }
 
 function showSection(id) {
@@ -723,27 +710,6 @@ delegasyon_admin: 'Delegasyon',
 gozlemci: 'Gözlemci',
 delege: 'Delege',
 };
-
-function needsSpecialQuestions() {
-const role = document.getElementById('application_type')?.value || '';
-if (role !== 'delege') return false;
-const picks = ['committee_1', 'committee_2', 'committee_3']
-.map(id => document.getElementById(id)?.value || '');
-return picks.includes('kriz_tbmm') || picks.includes('genel_kurul');
-}
-
-function updateSpecialQuestions() {
-const block = document.getElementById('special-questions');
-if (!block) return;
-const show = needsSpecialQuestions();
-block.classList.toggle('hidden', !show);
-if (!show) {
-['answer_1', 'answer_2'].forEach(id => {
-const el = document.getElementById(id);
-if (el) el.value = '';
-});
-}
-}
 
 function updateBasinField() {
 const role = document.getElementById('application_type')?.value || '';
@@ -788,17 +754,11 @@ if (role === 'delege' && committee) {
 const first = document.getElementById('committee_1');
 if (first) first.value = committee;
 }
-updateSpecialQuestions();
 updateBasinField();
 updateExperienceField();
 const form = document.getElementById('application-form');
 if (form) setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
-
-['committee_1', 'committee_2', 'committee_3'].forEach(id => {
-const el = document.getElementById(id);
-if (el) el.addEventListener('change', updateSpecialQuestions);
-});
 
 
 
@@ -846,10 +806,6 @@ if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen
 if (new Set([data.committee_1, data.committee_2, data.committee_3]).size !== 3) return 'Komite tercihleri birbirinden farklı olmalı.';
 }
 if (data.application_type === 'basin' && !data.camera_brand) return 'Lütfen kamera markanızı girin.';
-if (data.application_type === 'delege' && [data.committee_1, data.committee_2, data.committee_3].some(c => c === 'kriz_tbmm' || c === 'genel_kurul')) {
-if (!data.answer_1 || data.answer_1.length < 20) return 'Lütfen 1. soruyu yanıtlayın (en az 20 karakter).';
-if (!data.answer_2 || data.answer_2.length < 20) return 'Lütfen 2. soruyu yanıtlayın (en az 20 karakter).';
-}
 if (!data.parent_consent) return 'Devam etmek için şartname ve veli izni onayını işaretlemelisiniz.';
 return null;
 }
@@ -877,7 +833,6 @@ return;
 const applicationType = (document.getElementById('application_type')?.value || '').trim();
 const isDelegate = applicationType === 'delege';
 const isBasin = applicationType === 'basin';
-const needsSpecial = needsSpecialQuestions();
 const data = {
 full_name: (document.getElementById('full_name')?.value || '').trim(),
 school: (document.getElementById('school')?.value || '').trim(),
@@ -888,8 +843,6 @@ application_type: applicationType,
 committee_1: isDelegate ? (document.getElementById('committee_1')?.value || null) : null,
 committee_2: isDelegate ? (document.getElementById('committee_2')?.value || null) : null,
 committee_3: isDelegate ? (document.getElementById('committee_3')?.value || null) : null,
-answer_1: needsSpecial ? ((document.getElementById('answer_1')?.value || '').trim() || null) : null,
-answer_2: needsSpecial ? ((document.getElementById('answer_2')?.value || '').trim() || null) : null,
 team_experience: isDelegate ? null : ((document.getElementById('team_experience')?.value || '').trim() || null),
 food_allergy: (document.getElementById('food_allergy')?.value || '').trim() || null,
 camera_brand: isBasin ? ((document.getElementById('camera_brand')?.value || '').trim() || null) : null,
