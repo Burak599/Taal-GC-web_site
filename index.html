@@ -554,7 +554,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 </div>
 </div>
 </div>
-<div class="space-y-2">
+<div class="space-y-2" id="team_experience_block">
 <label for="team_experience" id="team_experience_label" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80">Organizasyon Ekip Üyesi Deneyiminiz Var mı?</label>
 <p id="team_experience_help" class="text-xs text-silver-300/70 leading-relaxed">Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üyesi); yoksa "Yok" yazın.</p>
 <input type="text" id="team_experience" name="team_experience" required placeholder="Örn. TAALGÇ27 - Gözlemci ekip üyesi" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
@@ -570,7 +570,7 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <input type="text" id="camera_brand" name="camera_brand" placeholder="Örn. Canon / Nikon / Sony" class="wine-input w-full rounded-xl px-4 py-3 text-sm">
 </div>
 <div>
-<label for="motivation" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Motivasyon (Kısa)</label>
+<label for="motivation" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Motivasyon Mektubu</label>
 <textarea id="motivation" name="motivation" rows="4" placeholder="Neden bu çalıştaya katılmak istiyorsun?" class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
 </div>
 <div id="special-questions" class="hidden space-y-4">
@@ -759,19 +759,20 @@ if (brand) brand.value = '';
 
 function updateExperienceField() {
 const role = document.getElementById('application_type')?.value || '';
+const block = document.getElementById('team_experience_block');
 const label = document.getElementById('team_experience_label');
 const help = document.getElementById('team_experience_help');
 const input = document.getElementById('team_experience');
-if (!label || !help || !input) return;
+if (!block || !label || !help || !input) return;
 if (role === 'delege') {
-label.textContent = 'Deneyiminiz Var mı?';
-help.textContent = 'Varsa kısaca belirtin; yoksa "Yok" yazın.';
-input.placeholder = 'Deneyiminizi kısaca yazın';
-} else {
+block.classList.add('hidden');
+input.value = '';
+return;
+}
+block.classList.remove('hidden');
 label.textContent = 'Organizasyon Ekip Üyesi Deneyiminiz Var mı?';
 help.textContent = 'Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üyesi); yoksa "Yok" yazın.';
 input.placeholder = 'Örn. TAALGÇ27 - Gözlemci ekip üyesi';
-}
 }
 
 function startApplication(role, committee) {
@@ -838,9 +839,7 @@ if (!data.grade) return 'Lütfen sınıfınızı girin.';
 if (normalizePhone(data.phone).length < 10) return 'Lütfen geçerli bir telefon numarası girin.';
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return 'Lütfen geçerli bir e-posta adresi girin.';
 if (!data.application_type) return 'Lütfen bir başvuru dalı seçin.';
-if (!data.team_experience) return data.application_type === 'delege'
-? 'Lütfen deneyiminizi belirtin (yoksa "Yok" yazın).'
-: 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
+if (data.application_type !== 'delege' && !data.team_experience) return 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
 if (!data.food_allergy) return 'Lütfen besin alerjinizi belirtin (yoksa "Yok" yazın).';
 if (data.application_type === 'delege') {
 if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen 3 komite tercihini de seçin.';
@@ -891,7 +890,7 @@ committee_2: isDelegate ? (document.getElementById('committee_2')?.value || null
 committee_3: isDelegate ? (document.getElementById('committee_3')?.value || null) : null,
 answer_1: needsSpecial ? ((document.getElementById('answer_1')?.value || '').trim() || null) : null,
 answer_2: needsSpecial ? ((document.getElementById('answer_2')?.value || '').trim() || null) : null,
-team_experience: (document.getElementById('team_experience')?.value || '').trim() || null,
+team_experience: isDelegate ? null : ((document.getElementById('team_experience')?.value || '').trim() || null),
 food_allergy: (document.getElementById('food_allergy')?.value || '').trim() || null,
 camera_brand: isBasin ? ((document.getElementById('camera_brand')?.value || '').trim() || null) : null,
 motivation: (document.getElementById('motivation')?.value || '').trim() || null,

@@ -9,7 +9,7 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || globalThis.SUPABASE_A
 
 const ALLOWED_TYPES = new Set(['basin', 'komite_baskan_vekil', 'delegasyon_admin', 'gozlemci', 'delege']);
 const ALLOWED_COMMITTEES = new Set(['egitim', 'saglik', 'kultur_turizm', 'icisleri', 'ekonomi', 'enerji', 'kriz_tbmm', 'genel_kurul']);
-const MAX_BODY_BYTES = 20000;
+const MAX_BODY_BYTES = 100000;
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX = 60;
 const hits = new Map();
@@ -52,15 +52,12 @@ function validatePayload(body) {
   if (email.length > 200) return { error: 'E-posta adresi çok uzun.' };
   const application_type = s(body.application_type);
   if (!ALLOWED_TYPES.has(application_type)) return { error: 'Lütfen bir başvuru dalı seçin.' };
-  const team_experience = s(body.team_experience);
-  if (!team_experience) {
-    return {
-      error: application_type === 'delege'
-        ? 'Lütfen deneyiminizi belirtin (yoksa "Yok" yazın).'
-        : 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).',
-    };
+  let team_experience = null;
+  if (application_type !== 'delege') {
+    team_experience = s(body.team_experience);
+    if (!team_experience) return { error: 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).' };
+    if (team_experience.length > 1000) return { error: 'Deneyim alanı çok uzun.' };
   }
-  if (team_experience.length > 1000) return { error: 'Deneyim alanı çok uzun.' };
   const food_allergy = s(body.food_allergy);
   if (!food_allergy) return { error: 'Lütfen besin alerjinizi belirtin (yoksa "Yok" yazın).' };
   if (food_allergy.length > 500) return { error: 'Besin alerjisi alanı çok uzun.' };
@@ -92,7 +89,6 @@ function validatePayload(body) {
   }
 
   const motivationRaw = s(body.motivation);
-  if (motivationRaw.length > 3000) return { error: 'Motivasyon metni çok uzun.' };
   if (body.parent_consent !== true) return { error: 'Devam etmek için şartname ve veli izni onayını işaretlemelisiniz.' };
 
   return {
