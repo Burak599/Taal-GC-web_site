@@ -53,7 +53,7 @@ function validatePayload(body) {
   const application_type = s(body.application_type);
   if (!ALLOWED_TYPES.has(application_type)) return { error: 'Lütfen bir başvuru dalı seçin.' };
   let team_experience = null;
-  if (application_type !== 'delege') {
+  if (application_type !== 'delege' && application_type !== 'komite_baskan_vekil') {
     team_experience = s(body.team_experience);
     if (!team_experience) return { error: 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).' };
     if (team_experience.length > 1000) return { error: 'Deneyim alanı çok uzun.' };

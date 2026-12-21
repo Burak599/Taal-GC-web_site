@@ -730,7 +730,8 @@ const label = document.getElementById('team_experience_label');
 const help = document.getElementById('team_experience_help');
 const input = document.getElementById('team_experience');
 if (!block || !label || !help || !input) return;
-if (role === 'delege') {
+const hideExperience = role === 'delege' || role === 'komite_baskan_vekil';
+if (hideExperience) {
 block.classList.add('hidden');
 input.value = '';
 return;
@@ -799,7 +800,7 @@ if (!data.grade) return 'Lütfen sınıfınızı girin.';
 if (normalizePhone(data.phone).length < 10) return 'Lütfen geçerli bir telefon numarası girin.';
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return 'Lütfen geçerli bir e-posta adresi girin.';
 if (!data.application_type) return 'Lütfen bir başvuru dalı seçin.';
-if (data.application_type !== 'delege' && !data.team_experience) return 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
+if (data.application_type !== 'delege' && data.application_type !== 'komite_baskan_vekil' && !data.team_experience) return 'Lütfen organizasyon ekip üyesi deneyiminizi belirtin (yoksa "Yok" yazın).';
 if (!data.food_allergy) return 'Lütfen besin alerjinizi belirtin (yoksa "Yok" yazın).';
 if (data.application_type === 'delege') {
 if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen 3 komite tercihini de seçin.';
@@ -832,6 +833,7 @@ return;
 
 const applicationType = (document.getElementById('application_type')?.value || '').trim();
 const isDelegate = applicationType === 'delege';
+const skipExperience = isDelegate || applicationType === 'komite_baskan_vekil';
 const isBasin = applicationType === 'basin';
 const data = {
 full_name: (document.getElementById('full_name')?.value || '').trim(),
@@ -843,7 +845,7 @@ application_type: applicationType,
 committee_1: isDelegate ? (document.getElementById('committee_1')?.value || null) : null,
 committee_2: isDelegate ? (document.getElementById('committee_2')?.value || null) : null,
 committee_3: isDelegate ? (document.getElementById('committee_3')?.value || null) : null,
-team_experience: isDelegate ? null : ((document.getElementById('team_experience')?.value || '').trim() || null),
+team_experience: skipExperience ? null : ((document.getElementById('team_experience')?.value || '').trim() || null),
 food_allergy: (document.getElementById('food_allergy')?.value || '').trim() || null,
 camera_brand: isBasin ? ((document.getElementById('camera_brand')?.value || '').trim() || null) : null,
 motivation: (document.getElementById('motivation')?.value || '').trim() || null,
