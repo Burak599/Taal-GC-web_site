@@ -573,6 +573,30 @@ Torbalı Atatürk Anadolu Lisesi I. Gençlik Çalıştayı; gençlerin küresel 
 <label for="motivation" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">Motivasyon Mektubu</label>
 <textarea id="motivation" name="motivation" rows="4" placeholder="Neden bu çalıştaya katılmak istiyorsun?" class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
 </div>
+<div id="vice-questions" class="hidden space-y-4">
+<p class="text-sm text-silver-300/80 leading-relaxed">Komite Başkan Vekili başvurusu için aşağıdaki 5 soruyu yanıtlaman gerekiyor.</p>
+<div>
+<label for="answer_1" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">1. Akademi'nin başka bir üyesiyle yaşadığınız bir anlaşmazlığı nasıl çözersiniz?</label>
+<textarea id="answer_1" name="answer_1" rows="4" placeholder="Yanıtınızı yazın..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+</div>
+<div>
+<label for="answer_2" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">2. Komite içinde ve dışında yapay zeka kullanımını nasıl engellersiniz? Yapay zeka kullandığını tespit ettiğiniz bir delegeye nasıl yaklaşırsınız?</label>
+<textarea id="answer_2" name="answer_2" rows="4" placeholder="Yanıtınızı yazın..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+</div>
+<div>
+<label for="answer_3" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">3. Direktif yazımını ve bunun farklı türlerini ayrıntılı olarak açıklayın.</label>
+<textarea id="answer_3" name="answer_3" rows="4" placeholder="Yanıtınızı yazın..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+</div>
+<div>
+<label for="answer_4" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">4. Bir delege, Başkan Vekili'nin otoritesini tanımayı veya ona saygı göstermeyi reddetmeye başlasa ne yapardınız?</label>
+<textarea id="answer_4" name="answer_4" rows="4" placeholder="Yanıtınızı yazın..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+</div>
+<div>
+<label for="answer_5" class="block text-xs font-medium uppercase tracking-wider text-silver-300/80 mb-2">5. Sizce bir Akademi üyesinin sahip olması gereken en önemli dört özellik nelerdir? Bu özelliklerden hangilerine sahipsiniz ve neden sizi seçmeliyiz? Cevabınızı gerekçelendirin. (En az 125 kelime)</label>
+<textarea id="answer_5" name="answer_5" rows="6" placeholder="En az 125 kelime yazın..." class="wine-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+<p id="answer_5_count" class="text-xs text-silver-400/80 mt-1">0 / 125 kelime</p>
+</div>
+</div>
 <label class="flex items-start gap-3 text-sm text-silver-300/80 cursor-pointer">
 <input type="checkbox" id="parent_consent" name="parent_consent" required class="mt-1 w-4 h-4 rounded bg-wine-950 border-silver-300/30 text-dustyrose-600 focus:ring-0">
 <span>Şartname ve katılım kurallarını okudum, kabul ediyorum. Veli iznini aldığımı onaylıyorum.</span>
@@ -690,6 +714,12 @@ const db = document.getElementById('delegate-block');
 if (db) db.classList.add('hidden');
 const bb = document.getElementById('basin-block');
 if (bb) bb.classList.add('hidden');
+const vq = document.getElementById('vice-questions');
+if (vq) vq.classList.add('hidden');
+['answer_1', 'answer_2', 'answer_3', 'answer_4', 'answer_5'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.value = '';
+});
 }
 
 function showSection(id) {
@@ -742,6 +772,38 @@ help.textContent = 'Varsa kısaca belirtin (Örn. TAALGÇ27 - Gözlemci ekip üy
 input.placeholder = 'Örn. TAALGÇ27 - Gözlemci ekip üyesi';
 }
 
+const VICE_ANSWER_IDS = ['answer_1', 'answer_2', 'answer_3', 'answer_4', 'answer_5'];
+
+function countWords(value) {
+return (value || '').trim().split(/\s+/).filter(Boolean).length;
+}
+
+function updateAnswer5Counter() {
+const textarea = document.getElementById('answer_5');
+const counter = document.getElementById('answer_5_count');
+if (!textarea || !counter) return;
+const words = countWords(textarea.value);
+counter.textContent = words + ' / 125 kelime';
+}
+
+function updateViceQuestions() {
+const role = document.getElementById('application_type')?.value || '';
+const block = document.getElementById('vice-questions');
+if (!block) return;
+const show = role === 'komite_baskan_vekil';
+block.classList.toggle('hidden', !show);
+if (!show) {
+VICE_ANSWER_IDS.forEach(id => {
+const el = document.getElementById(id);
+if (el) el.value = '';
+});
+}
+updateAnswer5Counter();
+}
+
+const answer5Textarea = document.getElementById('answer_5');
+if (answer5Textarea) answer5Textarea.addEventListener('input', updateAnswer5Counter);
+
 function startApplication(role, committee) {
 if (!ROLE_LABELS[role]) role = 'delege';
 showSection('basvuru-form');
@@ -757,6 +819,7 @@ if (first) first.value = committee;
 }
 updateBasinField();
 updateExperienceField();
+updateViceQuestions();
 const form = document.getElementById('application-form');
 if (form) setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
@@ -807,6 +870,15 @@ if (!data.committee_1 || !data.committee_2 || !data.committee_3) return 'Lütfen
 if (new Set([data.committee_1, data.committee_2, data.committee_3]).size !== 3) return 'Komite tercihleri birbirinden farklı olmalı.';
 }
 if (data.application_type === 'basin' && !data.camera_brand) return 'Lütfen kamera markanızı girin.';
+if (data.application_type === 'komite_baskan_vekil') {
+const firstFour = ['answer_1', 'answer_2', 'answer_3', 'answer_4'];
+for (let i = 0; i < firstFour.length; i++) {
+const val = data[firstFour[i]];
+if (!val || val.length < 20) return 'Lütfen ' + (i + 1) + '. soruyu yanıtlayın (en az 20 karakter).';
+}
+const words = countWords(data.answer_5);
+if (words < 125) return 'Lütfen 5. soruyu en az 125 kelimeyle yanıtlayın (şu an ' + words + ' kelime).';
+}
 if (!data.parent_consent) return 'Devam etmek için şartname ve veli izni onayını işaretlemelisiniz.';
 return null;
 }
@@ -834,6 +906,7 @@ return;
 const applicationType = (document.getElementById('application_type')?.value || '').trim();
 const isDelegate = applicationType === 'delege';
 const skipExperience = isDelegate || applicationType === 'komite_baskan_vekil';
+const isVice = applicationType === 'komite_baskan_vekil';
 const isBasin = applicationType === 'basin';
 const data = {
 full_name: (document.getElementById('full_name')?.value || '').trim(),
@@ -845,6 +918,11 @@ application_type: applicationType,
 committee_1: isDelegate ? (document.getElementById('committee_1')?.value || null) : null,
 committee_2: isDelegate ? (document.getElementById('committee_2')?.value || null) : null,
 committee_3: isDelegate ? (document.getElementById('committee_3')?.value || null) : null,
+answer_1: isVice ? ((document.getElementById('answer_1')?.value || '').trim() || null) : null,
+answer_2: isVice ? ((document.getElementById('answer_2')?.value || '').trim() || null) : null,
+answer_3: isVice ? ((document.getElementById('answer_3')?.value || '').trim() || null) : null,
+answer_4: isVice ? ((document.getElementById('answer_4')?.value || '').trim() || null) : null,
+answer_5: isVice ? ((document.getElementById('answer_5')?.value || '').trim() || null) : null,
 team_experience: skipExperience ? null : ((document.getElementById('team_experience')?.value || '').trim() || null),
 food_allergy: (document.getElementById('food_allergy')?.value || '').trim() || null,
 camera_brand: isBasin ? ((document.getElementById('camera_brand')?.value || '').trim() || null) : null,

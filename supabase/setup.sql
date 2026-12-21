@@ -16,6 +16,9 @@ create table if not exists public.applications (
   committee_3 text check (committee_3 is null or committee_3 in ('egitim','saglik','kultur_turizm','icisleri','ekonomi','enerji','kriz_tbmm','genel_kurul')),
   answer_1 text,
   answer_2 text,
+  answer_3 text,
+  answer_4 text,
+  answer_5 text,
   team_experience text,
   camera_brand text,
   food_allergy text,
@@ -52,7 +55,7 @@ revoke all on public.applications from anon;
 
 -- Yalnızca form alanlarına INSERT ver.
 -- status / id / created_at istemci tarafından yazılamaz; status daima varsayılan ('pending') kalır.
-grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, food_allergy, motivation, parent_consent)
+grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, answer_3, answer_4, answer_5, team_experience, camera_brand, food_allergy, motivation, parent_consent)
   on public.applications to anon;
 
 -- Başvuruları Supabase Table Editor'dan görüntüleyin.

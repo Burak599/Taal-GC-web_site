@@ -9,6 +9,9 @@
 alter table public.applications
   add column if not exists answer_1 text,
   add column if not exists answer_2 text,
+  add column if not exists answer_3 text,
+  add column if not exists answer_4 text,
+  add column if not exists answer_5 text,
   add column if not exists team_experience text,
   add column if not exists camera_brand text,
   add column if not exists food_allergy text;
@@ -35,7 +38,7 @@ alter table public.applications
 
 -- 4) anon yetkileri: yalnızca form alanlarına insert
 revoke insert on public.applications from anon;
-grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, team_experience, camera_brand, food_allergy, motivation, parent_consent)
+grant insert (full_name, school, grade, phone, email, application_type, committee_1, committee_2, committee_3, answer_1, answer_2, answer_3, answer_4, answer_5, team_experience, camera_brand, food_allergy, motivation, parent_consent)
   on public.applications to anon;
 
 -- 5) Eski, kullanılmayan committee kolonunu kaldır (idempotent)
